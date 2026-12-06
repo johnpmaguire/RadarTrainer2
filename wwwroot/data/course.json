@@ -1,0 +1,19 @@
+{
+  "id": "marine-radar",
+  "title": "Marine Radar",
+  "sections": [
+    {
+      "title": "Introduction",
+      "lessons": [
+        { "id": "lesson01", "number": 1, "title": "Why Use RADAR" },
+        { "id": "lesson02", "number": 2, "title": "How RADAR Works" }
+      ]
+    },
+    {
+      "title": "Radar Operation",
+      "lessons": [
+        { "id": "lesson03", "number": 3, "title": "TX/STBY" }
+      ]
+    }
+  ]
+}

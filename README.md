@@ -6,6 +6,10 @@ A standalone Blazor WebAssembly app targeting .NET 10.
 
 Install the .NET 10 SDK and run `dotnet run --project RadarTrainer.csproj`. Open the URL printed by the development server.
 
+## Lessons
+
+The ordered sections and their lessons are in `wwwroot\data\course.json`; the first lesson is the home page. Display numbers (such as 1-2) are derived from the section and lesson positions, so reordering changes those numbers but not lesson IDs or URLs. Lesson content is in `wwwroot\data\lessons\<id>.json`, and image paths are relative to the application base URL. To add a lesson, add its JSON and images, then add a matching ID, unique number and title to a section in the intended order. The JSON number is an internal course-wide identifier, not the displayed section-relative number. Previous and next links follow the order across sections. Lessons can be opened directly at `lessons/<id>` and are currently all accessible; knowledge-check results are not saved between visits. Lesson 2-1 is a placeholder until its content is supplied.
+
 ## Deploy to GitHub Pages
 
 1. In the GitHub repository, open **Settings > Pages** and set **Build and deployment > Source** to **GitHub Actions**. GitHub Pages must be available for the repository's visibility and plan.

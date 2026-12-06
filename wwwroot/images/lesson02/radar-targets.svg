@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+  <title id="title">Examples of radar targets</title>
+  <desc id="desc">A large vessel, buoy and coastline are examples of objects that can reflect radar energy.</desc>
+  <rect width="1000" height="420" rx="12" fill="#d2f4ff"/>
+  <rect y="310" width="1000" height="110" fill="#8eacc4"/>
+  <g fill="#1b3049">
+	<path d="M65 260 H335 L300 310 H100Z"/>
+	<path d="M120 260 V210 H270 V260Z"/>
+	<path d="M155 210 V180 H225 V210Z"/>
+	<path d="M455 310 L470 250 H530 L545 310Z"/>
+	<path d="M485 250 V205 H515 V250Z"/>
+	<path d="M650 310 L725 190 L760 220 L820 130 L900 250 L1000 225 V310Z"/>
+  </g>
+  <g fill="#1b3049" font-family="sans-serif" font-size="25" text-anchor="middle">
+	<text x="200" y="365">Large vessel</text>
+	<text x="500" y="365">Buoy</text>
+	<text x="825" y="365">Coastline</text>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 {
   "id": "lesson01",
-  "courseId": "garmin-radar",
+  "courseId": "marine-radar",
   "number": 1,
   "title": "Why Use RADAR",
   "subtitle": "Seeing Beyond What the Eye Can See",
@@ -18,7 +18,7 @@
     },
     {
       "type": "image",
-      "imagePath": "images/lesson01/foggy-harbour.svg",
+      "imagePath": "images/lesson01/sailboatInFog.jpg",
       "altText": "A small yacht approaching a harbour entrance in fog, with a navigation buoy and shoreline visible.",
       "caption": "Visibility can be severely reduced by fog, rain or darkness."
     },

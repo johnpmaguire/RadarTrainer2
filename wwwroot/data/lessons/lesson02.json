@@ -1,0 +1,60 @@
+{
+  "id": "lesson02",
+  "courseId": "marine-radar",
+  "number": 2,
+  "title": "How RADAR Works",
+  "subtitle": "Understanding Echoes and Targets",
+  "learningObjective": "Understand how marine radar uses radio waves to detect objects and display targets on the screen.",
+  "contentBlocks": [
+    {
+      "type": "text",
+      "heading": "What Does RADAR Mean?",
+      "content": "RADAR stands for Radio Detection And Ranging. Marine radar works by transmitting short pulses of radio energy and listening for echoes reflected from objects around the vessel."
+    },
+    {
+      "type": "image",
+      "imagePath": "images/lesson02/radar-principle.svg",
+      "altText": "A radar scanner sends a radio pulse towards a target, which reflects an echo back to the scanner.",
+      "caption": "Radar transmits energy and receives echoes reflected from objects."
+    },
+    {
+      "type": "text",
+      "heading": "The Transmit and Return Process",
+      "content": "The radar scanner sends out a pulse of radio energy. When the pulse strikes an object such as a buoy, vessel or coastline, part of the energy is reflected back towards the scanner. The radar measures the time taken for the echo to return and calculates the range to the target."
+    },
+    {
+      "type": "knowledgePoint",
+      "title": "Knowledge Point",
+      "content": "A target is displayed because it reflects radar energy back to the scanner. Strong reflectors generally produce stronger echoes."
+    },
+    {
+      "type": "text",
+      "heading": "What Makes a Good Radar Target?",
+      "content": "Large metal vessels usually produce strong echoes. Coastlines, cliffs and harbour walls can also be excellent radar targets. Small craft, marker buoys and objects made from non-metallic materials may produce weaker echoes."
+    },
+    {
+      "type": "image",
+      "imagePath": "images/lesson02/radar-targets.svg",
+      "altText": "Examples of radar targets: a large vessel, a buoy and a coastline.",
+      "caption": "Different objects reflect different amounts of radar energy."
+    },
+    {
+      "type": "warning",
+      "title": "Remember",
+      "content": "Not all objects are detected equally well. Sea state, rain, target size and target construction can all affect how clearly a target appears on the display."
+    }
+  ],
+  "knowledgeCheck": {
+    "title": "Knowledge Check",
+    "questionType": "singleChoice",
+    "questionText": "How does marine radar determine the distance to a target?",
+    "options": [
+      { "id": 1, "text": "By measuring the colour of the target." },
+      { "id": 2, "text": "By measuring the strength of the echo only." },
+      { "id": 3, "text": "By measuring how long it takes for an echo to return." },
+      { "id": 4, "text": "By receiving GPS coordinates from the target." }
+    ],
+    "correctAnswerId": 3,
+    "explanation": "Radar calculates range by measuring the time taken for the transmitted radio pulse to travel to a target and return as an echo."
+  }
+}

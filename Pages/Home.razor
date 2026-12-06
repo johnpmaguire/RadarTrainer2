@@ -1,8 +1,9 @@
 ﻿@page "/"
+@page "/lessons/{LessonId}"
 @inject LessonService LessonService
 @inject NavigationManager Navigation
 
-<PageTitle>@(lesson?.Title ?? "Lesson 1") | Radar Trainer</PageTitle>
+<PageTitle>@(lesson?.Title ?? "Lessons") | TurnToStarboard Radar Trainer</PageTitle>
 
 @if (isLoading)
 {
@@ -13,21 +14,64 @@ else if (!string.IsNullOrWhiteSpace(loadError))
     <section class="lesson-load-error" role="alert">
         <h1>Lesson unavailable</h1>
         <p>@loadError</p>
+        <a href="">Return to the first lesson</a>
     </section>
 }
-else if (lesson is not null)
+else if (lesson is not null && course is not null)
 {
+    <div class="lesson-layout" @onkeydown="HandleMenuKeyDownAsync">
+        <div class="lesson-sidebar">
+            <button class="lessons-toggle" type="button" @ref="lessonsToggle"
+                    aria-expanded="@(isMenuOpen ? "true" : "false")" aria-controls="course-lessons"
+                    @onclick="ToggleMenu">
+                Lessons <span aria-hidden="true">@(isMenuOpen ? "−" : "+")</span>
+            </button>
+            @if (isMenuOpen)
+            {
+                <button class="lessons-backdrop" type="button" aria-label="Close lessons menu" tabindex="-1"
+                        @onclick="CloseMenuAsync"></button>
+            }
+            <nav id="course-lessons" class="course-lessons @(isMenuOpen ? "is-open" : "")" aria-label="Course lessons">
+                <p class="course-title">@course.Title</p>
+                @foreach (var section in course.Sections)
+                {
+                    <details class="course-section" @key="section" open="@(section.Lessons.Any(entry => entry.Id == lesson.Id))">
+                        <summary class="course-lessons-label">@section.Title</summary>
+                        <ol>
+                            @foreach (var entry in section.Lessons)
+                            {
+                                <li><a href="@LessonUrl(entry)" @onclick="CloseMenu"
+                                       aria-current="@(entry.Id == lesson.Id ? "page" : null)">@course.LessonLabel(entry) @entry.Title</a></li>
+                            }
+                        </ol>
+                    </details>
+                }
+            </nav>
+        </div>
     <article class="lesson-page">
+        <nav class="lesson-breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+                <li><a href="">@course.Title</a></li>
+                <li>@course.Sections.First(section => section.Lessons.Contains(courseLessons[lessonIndex])).Title</li>
+                <li aria-current="page">Lesson @course.LessonLabel(courseLessons[lessonIndex]): @lesson.Title</li>
+            </ol>
+        </nav>
         <header class="lesson-heading">
-            <p class="lesson-kicker">@lesson.CourseId.Replace('-', ' ') · Lesson @lesson.Number</p>
+            <p class="lesson-kicker">@course.Title · Lesson @course.LessonLabel(courseLessons[lessonIndex])</p>
             <h1>@lesson.Title</h1>
-            <p class="lesson-subtitle">@lesson.Subtitle</p>
+            @if (!string.IsNullOrWhiteSpace(lesson.Subtitle))
+            {
+                <p class="lesson-subtitle">@lesson.Subtitle</p>
+            }
         </header>
 
-        <section class="learning-objective" aria-labelledby="objective-heading">
-            <h2 id="objective-heading">Learning objective</h2>
-            <p>@lesson.LearningObjective</p>
-        </section>
+        @if (!string.IsNullOrWhiteSpace(lesson.LearningObjective))
+        {
+            <section class="learning-objective" aria-labelledby="objective-heading">
+                <h2 id="objective-heading">Learning objective</h2>
+                <p>@lesson.LearningObjective</p>
+            </section>
+        }
 
         <div class="lesson-content">
             @foreach (var block in lesson.ContentBlocks)
@@ -54,6 +98,7 @@ else if (lesson is not null)
                         break;
                     case "knowledgepoint":
                     case "note":
+                    case "warning":
                         <aside class="lesson-callout @GetCalloutClass(block.NoteType ?? block.Type)" aria-label="@block.Title">
                             @if (!string.IsNullOrWhiteSpace(block.Title))
                             {
@@ -136,26 +181,87 @@ else if (lesson is not null)
                 }
             </section>
         }
+        <nav class="lesson-navigation" aria-label="Lesson navigation">
+            @if (lessonIndex > 0)
+            {
+                var previous = courseLessons[lessonIndex - 1];
+                <a class="lesson-nav-link" href="@LessonUrl(previous)"><span>Previous lesson</span><strong>@course.LessonLabel(previous) @previous.Title</strong></a>
+            }
+            @if (lessonIndex + 1 < courseLessons.Count)
+            {
+                var next = courseLessons[lessonIndex + 1];
+                <a class="lesson-nav-link lesson-nav-next" href="@LessonUrl(next)"><span>Next lesson</span><strong>@course.LessonLabel(next) @next.Title</strong></a>
+            }
+        </nav>
     </article>
+    </div>
 }
 
 @code {
+    [Parameter] public string? LessonId { get; set; }
+
+    private CourseMap? course;
     private Lesson? lesson;
+    private int lessonIndex;
+    private int loadVersion;
+    private List<CourseLesson> courseLessons = [];
     private List<KnowledgeCheck> knowledgeChecks = [];
     private readonly HashSet<int> selectedAnswers = [];
     private bool isLoading = true;
     private bool isSubmitted;
     private bool answerWasCorrect;
     private bool isQuizComplete;
+    private bool isMenuOpen;
+    private ElementReference lessonsToggle;
     private int currentQuestionIndex;
     private int score;
     private string? loadError;
 
-    protected override async Task OnInitializedAsync()
+    protected override async Task OnParametersSetAsync()
     {
+        var version = ++loadVersion;
+        isLoading = true;
+        loadError = null;
+        lesson = null;
+        knowledgeChecks = [];
+        selectedAnswers.Clear();
+        isSubmitted = false;
+        answerWasCorrect = false;
+        isQuizComplete = false;
+        isMenuOpen = false;
+        currentQuestionIndex = 0;
+        score = 0;
+
         try
         {
-            var loadedLesson = await LessonService.GetLessonAsync("lesson01");
+            var loadedCourse = course ?? await LessonService.GetCourseAsync();
+            var loadedLessons = loadedCourse.Sections.SelectMany(section => section.Lessons).ToList();
+            var currentPath = Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0];
+            var requestedId = string.IsNullOrEmpty(currentPath) ? loadedLessons[0].Id : LessonId;
+            var index = loadedLessons.FindIndex(item =>
+                string.Equals(item.Id, requestedId, StringComparison.OrdinalIgnoreCase));
+            if (index < 0)
+            {
+                throw new InvalidDataException($"Lesson '{requestedId}' is not in this course.");
+            }
+
+            var entry = loadedLessons[index];
+            var loadedLesson = await LessonService.GetLessonAsync(entry.Id);
+            if (!string.Equals(loadedLesson.Id, entry.Id, StringComparison.OrdinalIgnoreCase) ||
+                !string.Equals(loadedLesson.CourseId, loadedCourse.Id, StringComparison.OrdinalIgnoreCase) ||
+                loadedLesson.Number != entry.Number)
+            {
+                throw new InvalidDataException("The lesson does not match the course map.");
+            }
+
+            if (version != loadVersion)
+            {
+                return;
+            }
+
+            course = loadedCourse;
+            courseLessons = loadedLessons;
+            lessonIndex = index;
             lesson = loadedLesson;
             knowledgeChecks = loadedLesson.KnowledgeChecks.Count > 0
                 ? loadedLesson.KnowledgeChecks
@@ -163,19 +269,39 @@ else if (lesson is not null)
         }
         catch (HttpRequestException exception)
         {
-            loadError = $"The lesson could not be downloaded. {exception.Message}";
+            if (version == loadVersion) loadError = $"The lesson could not be downloaded. {exception.Message}";
         }
         catch (System.Text.Json.JsonException exception)
         {
-            loadError = $"The lesson data could not be read. {exception.Message}";
+            if (version == loadVersion) loadError = $"The lesson data could not be read. {exception.Message}";
         }
         catch (InvalidDataException exception)
         {
-            loadError = exception.Message;
+            if (version == loadVersion) loadError = exception.Message;
         }
         finally
         {
-            isLoading = false;
+            if (version == loadVersion) isLoading = false;
+        }
+    }
+
+    private static string LessonUrl(CourseLesson entry) => $"lessons/{Uri.EscapeDataString(entry.Id)}";
+
+    private void ToggleMenu() => isMenuOpen = !isMenuOpen;
+
+    private void CloseMenu() => isMenuOpen = false;
+
+    private async Task CloseMenuAsync()
+    {
+        isMenuOpen = false;
+        await lessonsToggle.FocusAsync();
+    }
+
+    private async Task HandleMenuKeyDownAsync(KeyboardEventArgs args)
+    {
+        if (isMenuOpen && args.Key == "Escape")
+        {
+            await CloseMenuAsync();
         }
     }
 
