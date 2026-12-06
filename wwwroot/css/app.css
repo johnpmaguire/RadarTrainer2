@@ -1,3 +1,41 @@
+:root {
+    /* Brand colours */
+    --t2s-true-blue: #054F93;
+    --t2s-midnight-blue: #1B3049;
+    --t2s-summer-blue: #D2F4FF;
+    --t2s-silver-blue: #8EACC4;
+    --t2s-orange: #CA5708;
+    --t2s-warm-white: #E8E7DF;
+
+    /* Semantic colours */
+    --page-background: var(--t2s-warm-white);
+    --primary-text: var(--t2s-midnight-blue);
+    --heading-text: var(--t2s-true-blue);
+    --accent-colour: var(--t2s-orange);
+    --navigation-background: var(--t2s-midnight-blue);
+    --navigation-text: white;
+    --info-panel-background: var(--t2s-summer-blue);
+    --knowledge-point-background: var(--t2s-silver-blue);
+    --warning-background: #fff3cd;
+}
+
+body {
+    background-color: var(--page-background);
+    color: var(--primary-text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--heading-text);
+}
+
+a {
+    color: var(--t2s-true-blue);
+}
+
+a:hover {
+    color: var(--accent-colour);
+}
+
 .valid.modified:not([type=checkbox]) {
     outline: 1px solid #26b050;
 }
@@ -59,7 +97,7 @@
     }
 
         .loading-progress circle:last-child {
-            stroke: #1b6ec2;
+            stroke: var(--t2s-true-blue);
             stroke-dasharray: calc(3.141 * var(--blazor-load-percentage, 0%) * 0.8), 500%;
             transition: stroke-dasharray 0.05s ease-in-out;
         }
