@@ -160,6 +160,14 @@ body {
     margin-bottom: 0.4rem;
 }
 
+.course-section-placeholder {
+    color: var(--muted-text);
+    font-size: 0.9rem;
+    font-style: italic;
+    margin: 0.35rem 0 0;
+    padding: 0.35rem 0.7rem;
+}
+
 .course-lessons ol {
     display: grid;
     gap: 0.25rem;

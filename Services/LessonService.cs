@@ -11,7 +11,7 @@ public sealed class LessonService(HttpClient httpClient)
         if (course is null || string.IsNullOrWhiteSpace(course.Id) ||
             string.IsNullOrWhiteSpace(course.Title) || course.Sections is null || course.Sections.Count == 0 ||
             course.Sections.Any(section => section is null || string.IsNullOrWhiteSpace(section.Title) ||
-                section.Lessons is null || section.Lessons.Count == 0 ||
+                section.Lessons is null ||
                 section.Lessons.Any(item => item is null || string.IsNullOrWhiteSpace(item.Id) ||
                     string.IsNullOrWhiteSpace(item.Title) || item.Number <= 0)))
         {
@@ -19,6 +19,11 @@ public sealed class LessonService(HttpClient httpClient)
         }
 
         var lessons = course.Sections.SelectMany(section => section.Lessons).ToList();
+        if (lessons.Count == 0)
+        {
+            throw new InvalidDataException("The course map must contain at least one lesson.");
+        }
+
         if (lessons.Select(item => item.Id).Distinct(StringComparer.OrdinalIgnoreCase).Count() != lessons.Count ||
             lessons.Select(item => item.Number).Distinct().Count() != lessons.Count)
         {

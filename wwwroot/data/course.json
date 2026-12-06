@@ -14,10 +14,60 @@
       ]
     },
     {
-      "title": "Radar Operation",
+      "title": "Operation",
       "lessons": [
-        { "id": "lesson07", "number": 7, "title": "TX/STBY" }
+        { "id": "lesson07", "number": 7, "title": "TX/STBY" },
+        {
+          "id": "lesson08",
+          "number": 8,
+          "title": "Gain"
+        },
+        {
+          "id": "lesson09",
+          "number": 9,
+          "title": "Sea Clutter"
+        },
+        {
+          "id": "lesson10",
+          "number": 10,
+          "title": "Rain Clutter"
+        },
+        {
+          "id": "lesson11",
+          "number": 11,
+          "title": "Interference Rejection"
+        },
+        {
+          "id": "lesson12",
+          "number": 12,
+          "title": "Range Scale"
+        },
+        {
+          "id": "lesson13",
+          "number": 13,
+          "title": "Range Rings"
+        },
+        {
+          "id": "lesson14",
+          "number": 14,
+          "title": "Heading Line"
+        },
+        {
+          "id": "lesson15",
+          "number": 15,
+          "title": "Target Trails"
+        },
+        {
+          "id": "lesson16",
+          "number": 16,
+          "title": "Target Motion Analysis (TMA)"
+        }
+
       ]
+    },
+    {
+      "title": "Simulator",
+      "lessons": []
     }
   ]
 }

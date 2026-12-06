@@ -35,15 +35,22 @@ else if (lesson is not null && course is not null)
                 <p class="course-title">@course.Title</p>
                 @foreach (var section in course.Sections)
                 {
-                    <details class="course-section" @key="section" open="@(section.Lessons.Any(entry => entry.Id == lesson.Id))">
+                    <details class="course-section" name="course-sections" @key="section" open="@(section.Lessons.Any(entry => entry.Id == lesson.Id))">
                         <summary class="course-lessons-label">@section.Title</summary>
-                        <ol>
-                            @foreach (var entry in section.Lessons)
-                            {
-                                <li><a href="@LessonUrl(entry)" @onclick="CloseMenu"
-                                       aria-current="@(entry.Id == lesson.Id ? "page" : null)">@course.LessonLabel(entry) @entry.Title</a></li>
-                            }
-                        </ol>
+                        @if (section.Lessons.Count > 0)
+                        {
+                            <ol>
+                                @foreach (var entry in section.Lessons)
+                                {
+                                    <li><a href="@LessonUrl(entry)" @onclick="CloseMenu"
+                                           aria-current="@(entry.Id == lesson.Id ? "page" : null)">@course.LessonLabel(entry) @entry.Title</a></li>
+                                }
+                            </ol>
+                        }
+                        else
+                        {
+                            <p class="course-section-placeholder">Coming soon</p>
+                        }
                     </details>
                 }
             </nav>
