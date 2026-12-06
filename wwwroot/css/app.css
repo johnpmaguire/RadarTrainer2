@@ -1,4 +1,6 @@
 :root {
+    color-scheme: light;
+
     /* Brand colours */
     --t2s-true-blue: #054F93;
     --t2s-midnight-blue: #1B3049;
@@ -12,24 +14,94 @@
     --primary-text: var(--t2s-midnight-blue);
     --heading-text: var(--t2s-true-blue);
     --accent-colour: var(--t2s-orange);
+    --link-colour: var(--t2s-true-blue);
     --navigation-background: var(--t2s-midnight-blue);
     --navigation-text: white;
     --info-panel-background: var(--t2s-summer-blue);
     --knowledge-point-background: var(--t2s-silver-blue);
     --warning-background: #fff3cd;
+    --surface-background: #fff;
+    --border-colour: #c4cbd2;
+    --muted-text: #526579;
+    --loading-track: #e0e0e0;
+}
+
+:root[data-theme="night"] {
+    color-scheme: dark;
+    --page-background: #101923;
+    --primary-text: #d6e0e8;
+    --heading-text: #9bbfe0;
+    --accent-colour: #e89a61;
+    --link-colour: #8abceb;
+    --navigation-background: #0b131c;
+    --navigation-text: #e4edf4;
+    --info-panel-background: #1e3443;
+    --knowledge-point-background: #293c4a;
+    --warning-background: #45391e;
+    --surface-background: #182532;
+    --border-colour: #435363;
+    --muted-text: #a9b6c2;
+    --loading-track: #344250;
 }
 
 body {
+    min-height: 100vh;
+    margin: 0;
     background-color: var(--page-background);
     color: var(--primary-text);
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+.app-header {
+    align-items: center;
+    background-color: var(--navigation-background);
+    color: var(--navigation-text);
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding: 0.75rem clamp(1rem, 4vw, 2rem);
+}
+
+.app-brand {
+    color: var(--navigation-text);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.theme-toggle {
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 0.35rem;
+    color: var(--navigation-text);
+    cursor: pointer;
+    font: inherit;
+    padding: 0.45rem 0.75rem;
+}
+
+.theme-toggle:hover {
+    background-color: rgb(255 255 255 / 10%);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--accent-colour);
+    outline-offset: 3px;
+}
+
+.app-content {
+    padding: clamp(1.25rem, 4vw, 3rem);
 }
 
 h1, h2, h3, h4, h5, h6 {
     color: var(--heading-text);
 }
 
+h1:focus {
+    outline: none;
+}
+
 a {
-    color: var(--t2s-true-blue);
+    color: var(--link-colour);
 }
 
 a:hover {
@@ -45,12 +117,18 @@ a:hover {
 }
 
 .validation-message {
-    color: red;
+    color: #b42318;
+}
+
+:root[data-theme="night"] .validation-message,
+:root[data-theme="night"] .invalid {
+    color: #ff8a80;
 }
 
 #blazor-error-ui {
-    color-scheme: light only;
-    background: lightyellow;
+    color-scheme: light;
+    background: var(--warning-background);
+    color: var(--primary-text);
     bottom: 0;
     box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
     box-sizing: border-box;
@@ -90,7 +168,7 @@ a:hover {
 
     .loading-progress circle {
         fill: none;
-        stroke: #e0e0e0;
+        stroke: var(--loading-track);
         stroke-width: 0.6rem;
         transform-origin: 50% 50%;
         transform: rotate(-90deg);

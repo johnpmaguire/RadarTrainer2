@@ -1,0 +1,33 @@
+﻿@inherits LayoutComponentBase
+@inject IJSRuntime JS
+
+<div class="app-shell">
+    <header class="app-header">
+        <span class="app-brand">Radar Trainer</span>
+        <button class="theme-toggle" type="button" @onclick="ToggleThemeAsync" aria-pressed="@isNightTheme">
+            @(isNightTheme ? "Switch to day theme" : "Switch to night theme")
+        </button>
+    </header>
+    <main class="app-content">
+        @Body
+    </main>
+</div>
+
+@code {
+    private bool isNightTheme;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            isNightTheme = await JS.InvokeAsync<bool>("radarTheme.isNight");
+            StateHasChanged();
+        }
+    }
+
+    private async Task ToggleThemeAsync()
+    {
+        isNightTheme = !isNightTheme;
+        await JS.InvokeVoidAsync("radarTheme.setNight", isNightTheme);
+    }
+}
