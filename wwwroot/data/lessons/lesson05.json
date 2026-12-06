@@ -2,7 +2,7 @@
   "id": "lesson05",
   "courseId": "marine-radar",
   "number": 5,
-  "title": "RADAR DETECTION RANGE",
+  "title": "RADAR Detection Range",
   "subtitle": "How Far Can Radar Really See?",
   "learningObjective": "Understand how antenna height, target height and the curvature of the Earth affect radar detection range.",
   "contentBlocks": [
