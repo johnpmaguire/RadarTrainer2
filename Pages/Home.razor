@@ -49,15 +49,7 @@ else if (lesson is not null && course is not null)
             </nav>
         </div>
     <article class="lesson-page">
-        <nav class="lesson-breadcrumbs" aria-label="Breadcrumb">
-            <ol>
-                <li><a href="">@course.Title</a></li>
-                <li>@course.Sections.First(section => section.Lessons.Contains(courseLessons[lessonIndex])).Title</li>
-                <li aria-current="page">Lesson @course.LessonLabel(courseLessons[lessonIndex]): @lesson.Title</li>
-            </ol>
-        </nav>
         <header class="lesson-heading">
-            <p class="lesson-kicker">@course.Title · Lesson @course.LessonLabel(courseLessons[lessonIndex])</p>
             <h1>@lesson.Title</h1>
             @if (!string.IsNullOrWhiteSpace(lesson.Subtitle))
             {
@@ -97,6 +89,8 @@ else if (lesson is not null && course is not null)
                         </figure>
                         break;
                     case "knowledgepoint":
+                    case "fact":
+                    case "callout":
                     case "note":
                     case "warning":
                         <aside class="lesson-callout @GetCalloutClass(block.NoteType ?? block.Type)" aria-label="@block.Title">

@@ -1,0 +1,81 @@
+{
+  "id": "lesson04",
+  "courseId": "marine-radar",
+  "number": 4,
+  "title": "What RADAR Cannot See",
+  "subtitle": "Understanding Radar Limitations",
+  "learningObjective": "Recognise the limitations of marine radar and understand why radar should always be used alongside good seamanship and lookout procedures.",
+  "contentBlocks": [
+    {
+      "type": "text",
+      "heading": "Radar Is Not Perfect",
+      "content": "Although radar is a powerful navigational aid, it cannot detect every object in every condition. Understanding its limitations is an important part of becoming a safe radar operator."
+    },
+    {
+      "type": "image",
+      "imagePath": "images/lesson04/radar-limitations-overview.svg",
+      "altText": "A small buoy, rough waves and a rain shower illustrate conditions that can make radar detection difficult.",
+      "caption": "Some targets may be partially obscured or difficult to detect."
+    },
+    {
+      "type": "text",
+      "heading": "Small Targets",
+      "content": "Very small objects often produce weak radar echoes. Small craft, marker buoys, floating debris and people in the water may not always be detected, particularly in poor sea conditions."
+    },
+    {
+      "type": "text",
+      "heading": "Sea Conditions",
+      "content": "Waves and rough seas can create large amounts of radar clutter close to the vessel. Important targets may become difficult to distinguish from surrounding sea returns."
+    },
+    {
+      "type": "image",
+      "imagePath": "images/lesson04/sea-clutter-example.svg",
+      "altText": "A schematic radar screen shows scattered sea returns near the vessel that may mask a weak target.",
+      "caption": "Heavy sea clutter can mask weak targets."
+    },
+    {
+      "type": "text",
+      "heading": "Heavy Rain",
+      "content": "Heavy rain can absorb and scatter radar energy. Large rain showers may create strong echoes that obscure vessels and other targets located behind them."
+    },
+    {
+      "type": "fact",
+      "title": "Did You Know?",
+      "content": "A large rain shower can sometimes appear more prominently on the radar display than a small yacht."
+    },
+    {
+      "type": "text",
+      "heading": "Hidden Areas",
+      "content": "The radar scanner cannot always see in every direction. Masts, sails, rigging and other structures can create blind sectors where target detection may be reduced."
+    },
+    {
+      "type": "image",
+      "imagePath": "images/lesson04/blind-sector-diagram.svg",
+      "altText": "A plan view shows a scanner and an obstruction, with reduced coverage in a sector behind the obstruction.",
+      "caption": "Structures on board can create areas of reduced radar coverage."
+    },
+    {
+      "type": "knowledgePoint",
+      "title": "Knowledge Point",
+      "content": "A radar display only shows targets that return sufficient reflected energy to the scanner. No echo means no target can be displayed."
+    },
+    {
+      "type": "warning",
+      "title": "Important Safety Reminder",
+      "content": "Radar is an aid to navigation. It must never replace a proper lookout, safe speed, good navigation practice or compliance with the International Regulations for Preventing Collisions at Sea (COLREGS)."
+    }
+  ],
+  "knowledgeCheck": {
+    "title": "Knowledge Check",
+    "questionType": "singleChoice",
+    "questionText": "Which of the following objects is most likely to produce a weak radar echo?",
+    "options": [
+      { "id": 1, "text": "A large steel ferry" },
+      { "id": 2, "text": "A harbour wall" },
+      { "id": 3, "text": "A small navigation buoy" },
+      { "id": 4, "text": "A rocky headland" }
+    ],
+    "correctAnswerId": 3,
+    "explanation": "Small buoys often produce weaker radar echoes than large metal vessels, harbour structures or cliffs."
+  }
+}

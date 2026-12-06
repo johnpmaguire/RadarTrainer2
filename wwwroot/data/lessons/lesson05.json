@@ -1,0 +1,81 @@
+{
+  "id": "lesson05",
+  "courseId": "marine-radar",
+  "number": 5,
+  "title": "RADAR DETECTION RANGE",
+  "subtitle": "How Far Can Radar Really See?",
+  "learningObjective": "Understand how antenna height, target height and the curvature of the Earth affect radar detection range.",
+  "contentBlocks": [
+    {
+      "type": "text",
+      "heading": "The Radar Horizon",
+      "content": "Radar signals travel largely in straight lines. As the Earth curves away, distant targets eventually disappear below the radar horizon. This means that increasing the displayed range does not guarantee that more distant targets will be visible."
+    },
+    {
+      "type": "image",
+      "imagePath": "images/lesson05/radar-horizon-overview.svg",
+      "altText": "A schematic curved sea surface lies below the scanner's line of sight. A distant low target is hidden by the curve.",
+      "caption": "The Earth's curvature limits the distance at which targets can be detected."
+    },
+    {
+      "type": "knowledgePoint",
+      "title": "Knowledge Point",
+      "content": "Selecting a larger range scale only changes the area shown on the display. It does not increase the radar horizon."
+    },
+    {
+      "type": "text",
+      "heading": "Antenna Height Matters",
+      "content": "The higher the radar antenna is mounted above sea level, the further the radar can see. This is one reason why commercial ships can often detect targets at much greater distances than yachts."
+    },
+    {
+      "type": "image",
+      "imagePath": "images/lesson05/antenna-height-comparison.svg",
+      "altText": "A schematic comparison shows a higher antenna reaching a more distant horizon than a lower antenna.",
+      "caption": "Higher antenna installations provide a greater radar horizon."
+    },
+    {
+      "type": "text",
+      "heading": "Target Height Matters Too",
+      "content": "Objects which extend higher above the sea surface may be detected at greater distances. A large ferry or headland may appear on radar long before a small buoy or low-profile sailing yacht."
+    },
+    {
+      "type": "fact",
+      "title": "Did You Know?",
+      "content": "A large ferry may appear many miles before a navigation buoy because the ferry presents a larger reflective target and extends well above the horizon."
+    },
+    {
+      "type": "text",
+      "heading": "Theoretical Detection Range",
+      "content": "Radar horizon calculations provide an estimate of the maximum line-of-sight detection range. Actual detection range will vary depending on target size, target construction, sea state, weather conditions and radar tuning."
+    },
+    {
+      "type": "image",
+      "imagePath": "images/lesson05/detection-range-comparison.svg",
+      "altText": "A small buoy is a low target and may be a weak reflector; a large ferry is taller and often reflects strongly. Actual detection varies with conditions.",
+      "caption": "Target height and reflectivity affect detection range."
+    },
+    {
+      "type": "callout",
+      "title": "Spirit of Falmouth Example",
+      "content": "A buoy equipped with a radar reflector may not be detected until several miles away, while a ferry departing Plymouth could be visible much sooner due to its height and large radar cross-section."
+    },
+    {
+      "type": "warning",
+      "title": "Important",
+      "content": "The radar horizon is a theoretical limit. Heavy rain, sea clutter, weak targets and poor tuning may reduce the actual distance at which a target can be detected."
+    }
+  ],
+  "knowledgeCheck": {
+    "title": "Knowledge Check",
+    "questionType": "singleChoice",
+    "questionText": "What is the main reason a large ferry may appear on radar before a small buoy?",
+    "options": [
+      { "id": 1, "text": "The ferry transmits its position to the radar." },
+      { "id": 2, "text": "The ferry is higher above the sea and reflects more radar energy." },
+      { "id": 3, "text": "The ferry automatically increases the radar range." },
+      { "id": 4, "text": "The buoy blocks radar signals." }
+    ],
+    "correctAnswerId": 2,
+    "explanation": "Large targets that extend higher above sea level and provide strong radar reflections are generally detected at greater distances than small, low-profile targets."
+  }
+}

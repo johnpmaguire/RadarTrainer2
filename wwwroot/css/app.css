@@ -120,30 +120,9 @@ body {
     width: 100%;
 }
 
-.lesson-breadcrumbs,
 .lesson-navigation {
     margin: 0 auto;
     max-width: 46rem;
-}
-
-.lesson-breadcrumbs ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.lesson-breadcrumbs {
-    color: var(--muted-text);
-    font-size: 0.9rem;
-    margin-bottom: 1.25rem;
-}
-
-.lesson-breadcrumbs li + li::before {
-    content: "/";
-    margin-right: 0.5rem;
 }
 
 .course-lessons {
@@ -234,7 +213,6 @@ body {
     text-align: right;
 }
 
-.lesson-breadcrumbs a:focus-visible,
 .course-lessons a:focus-visible,
 .course-lessons summary:focus-visible,
 .lessons-toggle:focus-visible,
@@ -300,7 +278,7 @@ body {
 }
 
 .lesson-heading {
-    margin: 0 auto 2rem;
+    margin: 0 auto 1rem;
     max-width: 46rem;
 }
 

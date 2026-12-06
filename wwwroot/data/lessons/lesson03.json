@@ -2,13 +2,86 @@
   "id": "lesson03",
   "courseId": "marine-radar",
   "number": 3,
-  "title": "TX/STBY",
-  "subtitle": "",
-  "learningObjective": "",
+  "title": "What Can RADAR See?",
+  "subtitle": "Understanding Radar Targets",
+  "learningObjective": "Understand which objects are typically detected by radar and why some targets are easier to detect than others.",
   "contentBlocks": [
     {
       "type": "text",
-      "content": "Lesson content is coming soon."
+      "heading": "RADAR Sees Reflections",
+      "content": "Marine radar does not see objects in the same way as the human eye. Instead, it detects radio energy reflected back from targets. The stronger the reflection, the stronger the radar echo displayed on the screen."
+    },
+    {
+      "type": "image",
+      "imagePath": "images/lesson03/radar-reflection-principle.svg",
+      "altText": "A radar scanner transmits a pulse to a vessel, which reflects an echo back to the scanner.",
+      "caption": "Radar detects targets by receiving reflected radio energy."
+    },
+    {
+      "type": "text",
+      "heading": "Strong Radar Targets",
+      "content": "Large metal structures usually create strong radar echoes. Examples include commercial ships, harbour walls, cliffs, breakwaters, navigation beacons and large steel vessels."
+    },
+    {
+      "type": "image",
+      "imagePath": "images/lesson03/strong-targets.svg",
+      "altText": "Examples of strong radar targets: a steel vessel, harbour wall and cliff.",
+      "caption": "Large objects and metal structures are often detected easily."
+    },
+    {
+      "type": "text",
+      "heading": "Radar Beacons (RACONs)",
+      "content": "A RACON is a radar beacon that responds to a radar transmission with a signal. It can help identify a charted navigation mark on the radar display."
+    },
+    {
+      "type": "image",
+      "imagePath": "images/lesson03/racon-display.svg",
+      "altText": "A schematic radar display shows a target with an example Morse-code identification mark extending outwards from it.",
+      "caption": "A RACON can produce a distinctive identification mark on the radar display."
+    },
+    {
+      "type": "fact",
+      "title": "Did You Know?",
+      "content": "Many RACONs transmit a Morse code identifier which can be recognised on the radar screen and matched to information shown on a nautical chart."
+    },
+    {
+      "type": "text",
+      "heading": "Weaker Radar Targets",
+      "content": "Small vessels, navigation buoys, floating debris and low-profile craft may produce weaker echoes. Rough sea conditions can make these targets harder to detect."
+    },
+    {
+      "type": "knowledgePoint",
+      "title": "Knowledge Point",
+      "content": "The size of a radar echo does not always indicate the actual size of the target. A small object with good reflective properties may appear stronger than a larger object with poor reflective properties."
+    },
+    {
+      "type": "text",
+      "heading": "Weather Targets",
+      "content": "Rain showers and squalls can also reflect radar energy. Modern marine radars allow rain clutter filters to help distinguish weather from vessels and land."
+    },
+    {
+      "type": "image",
+      "imagePath": "images/lesson03/rain-cell-example.svg",
+      "altText": "A schematic radar display showing a diffuse rain patch and a separate vessel echo.",
+      "caption": "Rain showers often appear as diffuse patches on the radar display."
+    },
+    {
+      "type": "warning",
+      "title": "Remember",
+      "content": "Even when correctly adjusted, no radar can guarantee detection of every object. Good lookout procedures must always be maintained."
     }
-  ]
+  ],
+  "knowledgeCheck": {
+    "title": "Knowledge Check",
+    "questionType": "singleChoice",
+    "questionText": "Which of the following would typically produce the strongest radar echo?",
+    "options": [
+      { "id": 1, "text": "A small plastic buoy" },
+      { "id": 2, "text": "Floating seaweed" },
+      { "id": 3, "text": "A large steel ferry" },
+      { "id": 4, "text": "A partially submerged log" }
+    ],
+    "correctAnswerId": 3,
+    "explanation": "Large metal vessels generally reflect radar energy very effectively and are normally displayed as strong radar targets."
+  }
 }

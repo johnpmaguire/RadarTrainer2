@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+  <title id="title">Radar detection limitations</title>
+  <desc id="desc">A small buoy, rough waves and a rain shower illustrate conditions in which a radar target may be difficult to detect.</desc>
+  <rect width="1000" height="420" rx="12" fill="#d2f4ff"/>
+  <path d="M0 300 Q80 270 160 300 T320 300 T480 300 T640 300 T800 300 T1000 300 V420 H0Z" fill="#8eacc4"/>
+  <path d="M150 304 L165 250 H195 L210 304Z M178 250 V225" fill="#1b3049" stroke="#1b3049" stroke-width="5"/>
+  <path d="M655 180 Q675 140 715 155 Q745 120 785 155 Q830 145 840 185 Q845 215 805 220 H685 Q650 220 655 180Z" fill="#526579"/>
+  <g stroke="#054f93" stroke-width="5" stroke-linecap="round">
+	<path d="M690 230 L675 270 M730 230 L715 270 M770 230 L755 270 M810 230 L795 270"/>
+  </g>
+  <g fill="#1b3049" font-family="sans-serif" font-size="24" text-anchor="middle">
+	<text x="180" y="365">Small target</text><text x="500" y="365">Rough sea</text><text x="750" y="365">Rain</text>
+  </g>
+</svg>

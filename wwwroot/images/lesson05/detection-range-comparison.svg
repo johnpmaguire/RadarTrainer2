@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="title desc">
+  <title id="title">Factors affecting radar detection range</title>
+  <desc id="desc">A comparison of lower and higher targets: a buoy is low and can be a weak reflector, while a ferry is taller and can be a strong reflector. Actual detection varies with conditions.</desc>
+  <rect width="1000" height="460" rx="12" fill="#d2f4ff"/>
+  <g fill="#1b3049" font-family="sans-serif">
+	<text x="60" y="65" font-size="29" font-weight="bold">Detection depends on more than range scale</text>
+	<text x="60" y="145" font-size="25" font-weight="bold">Small buoy</text>
+	<text x="60" y="185" font-size="23">Low target; echo may be weak</text>
+	<text x="60" y="260" font-size="25" font-weight="bold">Large ferry</text>
+	<text x="60" y="300" font-size="23">Taller target; often a strong reflector</text>
+	<text x="60" y="390" font-size="22">Actual detection varies with weather, sea state and tuning.</text>
+  </g>
+  <g fill="#054f93"><path d="M730 195 L742 140 H778 L790 195Z"/><path d="M758 140 V110 H762 V140Z"/><path d="M665 275 H880 L850 315 H690Z"/><path d="M710 275 V235 H830 V275Z"/></g>
+</svg>

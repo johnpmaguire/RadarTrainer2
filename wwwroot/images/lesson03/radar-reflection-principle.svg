@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+  <title id="title">Radar reflection</title>
+  <desc id="desc">A radar pulse travels from a scanner to a vessel, which reflects an echo back to the scanner.</desc>
+  <defs>
+	<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="context-stroke"/></marker>
+  </defs>
+  <rect width="1000" height="420" rx="12" fill="#d2f4ff"/>
+  <rect y="325" width="1000" height="95" fill="#8eacc4"/>
+  <g fill="#1b3049">
+	<path d="M75 300 H305 L275 325 H110Z"/>
+	<path d="M165 300 V215 H205 V300Z"/>
+	<rect x="120" y="200" width="130" height="16" rx="8"/>
+	<path d="M735 260 H925 L895 325 H770Z"/>
+	<path d="M790 260 V210 H860 V260Z"/>
+  </g>
+  <path d="M270 140 H730" stroke="#054f93" stroke-width="8" marker-end="url(#arrow)"/>
+  <path d="M730 210 H270" stroke="#ca5708" stroke-width="8" stroke-dasharray="15 10" marker-end="url(#arrow)"/>
+  <g fill="#1b3049" font-family="sans-serif" font-size="25" text-anchor="middle">
+	<text x="500" y="116">Transmitted pulse</text>
+	<text x="500" y="200">Reflected echo</text>
+	<text x="185" y="380">Scanner</text>
+	<text x="830" y="380">Target</text>
+  </g>
+</svg>

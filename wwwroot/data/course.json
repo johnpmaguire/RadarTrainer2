@@ -6,13 +6,16 @@
       "title": "Introduction",
       "lessons": [
         { "id": "lesson01", "number": 1, "title": "Why Use RADAR" },
-        { "id": "lesson02", "number": 2, "title": "How RADAR Works" }
+        { "id": "lesson02", "number": 2, "title": "How RADAR Works" },
+        { "id": "lesson03", "number": 3, "title": "What Can RADAR See?" },
+        { "id": "lesson04", "number": 4, "title": "What RADAR Cannot See" },
+        { "id": "lesson05", "number": 5, "title": "RADAR DETECTION RANGE" }
       ]
     },
     {
       "title": "Radar Operation",
       "lessons": [
-        { "id": "lesson03", "number": 3, "title": "TX/STBY" }
+        { "id": "lesson06", "number": 6, "title": "TX/STBY" }
       ]
     }
   ]

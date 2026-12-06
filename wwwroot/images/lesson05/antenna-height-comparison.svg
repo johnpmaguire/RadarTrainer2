@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="title desc">
+  <title id="title">Antenna height and the radar horizon</title>
+  <desc id="desc">A schematic comparison shows a higher antenna reaching a more distant horizon than a lower antenna.</desc>
+  <rect width="1000" height="460" rx="12" fill="#d2f4ff"/>
+  <path d="M0 370 Q500 200 1000 370 V460 H0Z" fill="#8eacc4"/>
+  <path d="M140 310 V110" stroke="#1b3049" stroke-width="8"/>
+  <circle cx="140" cy="240" r="8" fill="#ca5708"/><circle cx="140" cy="110" r="8" fill="#054f93"/>
+  <path d="M140 240 L650 293" stroke="#ca5708" stroke-width="5" stroke-dasharray="12 8"/>
+  <path d="M140 110 L940 351" stroke="#054f93" stroke-width="5" stroke-dasharray="12 8"/>
+  <g fill="#1b3049" font-family="sans-serif" font-size="24">
+	<text x="165" y="100">Higher antenna</text><text x="165" y="270">Lower antenna</text>
+	<text x="485" y="320">Nearer horizon</text><text x="700" y="330">More distant horizon</text>
+	<text x="30" y="435">Schematic, not to scale</text>
+  </g>
+</svg>

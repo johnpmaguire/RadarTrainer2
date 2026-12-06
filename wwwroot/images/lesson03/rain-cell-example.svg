@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" role="img" aria-labelledby="title desc">
+  <title id="title">Illustration of rain on a radar display</title>
+  <desc id="desc">A schematic radar screen shows a diffuse rain patch and a separate vessel echo.</desc>
+  <rect width="1000" height="500" rx="12" fill="#d2f4ff"/>
+  <circle cx="300" cy="250" r="210" fill="#101923" stroke="#1b3049" stroke-width="10"/>
+  <g fill="none" stroke="#8eacc4" opacity=".55">
+	<circle cx="300" cy="250" r="70"/><circle cx="300" cy="250" r="140"/><circle cx="300" cy="250" r="205"/>
+	<path d="M95 250 H505 M300 45 V455"/>
+  </g>
+  <path d="M365 115 Q407 105 424 135 Q460 146 454 174 Q440 196 408 187 Q379 197 356 174 Q339 151 365 115Z" fill="#8eacc4" opacity=".6"/>
+  <circle cx="214" cy="171" r="8" fill="#e8e7df"/>
+  <path d="M300 238 L309 260 L300 255 L291 260Z" fill="#e8e7df"/>
+  <g fill="#1b3049" font-family="sans-serif" font-size="25">
+	<text x="550" y="185">Diffuse rain patch</text>
+	<text x="550" y="260">Vessel echo</text>
+	<text x="550" y="335">Schematic illustration</text>
+  </g>
+  <path d="M465 155 H530" stroke="#1b3049" stroke-width="3"/>
+  <path d="M210 171 H135 V260 H530" stroke="#1b3049" stroke-width="3" fill="none"/>
+</svg>
