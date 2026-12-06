@@ -1,0 +1,61 @@
+{
+  "id": "lesson01",
+  "courseId": "garmin-radar",
+  "number": 1,
+  "title": "Why Use RADAR",
+  "subtitle": "Seeing Beyond What the Eye Can See",
+  "learningObjective": "Understand the purpose of marine radar and why it is an important aid to navigation and safety.",
+  "contentBlocks": [
+    {
+      "type": "text",
+      "heading": "Introduction",
+      "content": "Marine radar is an electronic navigation aid that allows a vessel to detect land, navigation marks, other vessels and weather systems. Unlike the human eye, radar continues to operate effectively at night and in reduced visibility."
+    },
+    {
+      "type": "text",
+      "heading": "Why Radar Matters",
+      "content": "Modern yacht radar provides the skipper and crew with valuable information about their surroundings. Radar can help identify coastlines, harbour entrances, vessels, rain showers and other significant targets."
+    },
+    {
+      "type": "image",
+      "imagePath": "images/lesson01/foggy-harbour.svg",
+      "altText": "A small yacht approaching a harbour entrance in fog, with a navigation buoy and shoreline visible.",
+      "caption": "Visibility can be severely reduced by fog, rain or darkness."
+    },
+    {
+      "type": "knowledgePoint",
+      "title": "Important",
+      "content": "Radar is an aid to navigation. It does not replace a good lookout, sound navigation practices or compliance with the COLREGS."
+    },
+    {
+      "type": "text",
+      "heading": "Typical Uses of Radar",
+      "content": "Radar can be used to monitor nearby vessels, identify approaching weather, assist navigation in poor visibility, confirm the position of land features and increase situational awareness during coastal and offshore passages."
+    }
+  ],
+  "knowledgeCheck": {
+    "title": "Knowledge Check",
+    "questionType": "singleChoice",
+    "questionText": "Which of the following is the primary benefit of marine radar?",
+    "options": [
+      {
+        "id": 1,
+        "text": "It replaces the need for visual lookout."
+      },
+      {
+        "id": 2,
+        "text": "It allows detection of targets in darkness or reduced visibility."
+      },
+      {
+        "id": 3,
+        "text": "It automatically steers the yacht."
+      },
+      {
+        "id": 4,
+        "text": "It guarantees avoidance of collisions."
+      }
+    ],
+    "correctAnswerId": 2,
+    "explanation": "Radar helps the crew detect and monitor targets when visibility is poor or during the hours of darkness. It is an aid to navigation and does not replace good seamanship."
+  }
+}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title description">
+  <title id="title">Foggy harbour</title>
+  <desc id="description">A yacht approaches a harbour entrance in reduced visibility.</desc>
+  <defs>
+	<linearGradient id="sky" x2="0" y2="1">
+	  <stop stop-color="#d2f4ff" />
+	  <stop offset="1" stop-color="#e8e7df" />
+	</linearGradient>
+	<linearGradient id="water" x2="0" y2="1">
+	  <stop stop-color="#8eacc4" />
+	  <stop offset="1" stop-color="#1b3049" />
+	</linearGradient>
+  </defs>
+  <rect width="1200" height="390" fill="url(#sky)" />
+  <rect y="390" width="1200" height="230" fill="url(#water)" />
+  <path d="M0 355 Q130 315 260 355 T520 355 T780 355 T1040 355 T1300 355 V405 H0Z" fill="#8eacc4" opacity=".55" />
+  <path d="M0 285 Q110 240 235 270 L340 350 H0Z" fill="#1b3049" opacity=".72" />
+  <path d="M1200 250 Q1080 230 970 270 L875 350 H1200Z" fill="#1b3049" opacity=".72" />
+  <path d="M522 390 L600 180 L678 390Z" fill="#1b3049" />
+  <path d="M565 270 L600 180 L635 270Z" fill="#e8e7df" />
+  <path d="M596 180 V110 L654 173 H596" fill="#ca5708" />
+  <path d="M568 390 Q600 370 632 390 L695 463 Q600 481 505 463Z" fill="#054f93" />
+  <path d="M600 374 V300 L646 374Z" fill="#e8e7df" />
+  <path d="M600 296 V370 H650Z" fill="#ca5708" />
+  <path d="M586 390 L600 364 L614 390" fill="#e8e7df" />
+  <g fill="none" stroke="#e8e7df" stroke-linecap="round" opacity=".76">
+	<path d="M70 115 H390" stroke-width="18" />
+	<path d="M790 150 H1130" stroke-width="14" />
+	<path d="M190 215 H485" stroke-width="12" />
+	<path d="M730 235 H1030" stroke-width="18" />
+	<path d="M40 315 H420" stroke-width="14" />
+	<path d="M810 330 H1170" stroke-width="12" />
+  </g>
+  <g fill="none" stroke="#d2f4ff" stroke-width="5" opacity=".6">
+	<path d="M80 510 Q180 490 280 510 T480 510 T680 510 T880 510 T1080 510" />
+	<path d="M150 560 Q250 540 350 560 T550 560 T750 560 T950 560" />
+  </g>
+</svg>

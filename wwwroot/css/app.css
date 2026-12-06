@@ -24,6 +24,8 @@
     --border-colour: #c4cbd2;
     --muted-text: #526579;
     --loading-track: #e0e0e0;
+    --correct-background: #dff3e5;
+    --incorrect-background: #fae3e1;
 }
 
 :root[data-theme="night"] {
@@ -42,6 +44,8 @@
     --border-colour: #435363;
     --muted-text: #a9b6c2;
     --loading-track: #344250;
+    --correct-background: #1d3b31;
+    --incorrect-background: #452b2b;
 }
 
 body {
@@ -90,6 +94,281 @@ body {
 
 .app-content {
     padding: clamp(1.25rem, 4vw, 3rem);
+}
+
+.lesson-page {
+    margin: 0 auto;
+    max-width: 52rem;
+}
+
+.lesson-heading {
+    margin: 0 auto 2rem;
+    max-width: 46rem;
+}
+
+.lesson-kicker {
+    color: var(--muted-text);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    margin: 0 0 0.65rem;
+    text-transform: uppercase;
+}
+
+.lesson-heading h1 {
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    line-height: 1.08;
+    margin: 0;
+}
+
+.lesson-subtitle {
+    color: var(--muted-text);
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    margin: 0.7rem 0 0;
+}
+
+.learning-objective {
+    background: var(--info-panel-background);
+    border-left: 0.3rem solid var(--t2s-true-blue);
+    border-radius: 0.35rem;
+    margin: 0 auto 2.5rem;
+    max-width: 46rem;
+    padding: 1rem 1.25rem;
+}
+
+.learning-objective h2 {
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    margin: 0 0 0.35rem;
+    text-transform: uppercase;
+}
+
+.learning-objective p,
+.lesson-text-block p,
+.lesson-callout p,
+.quiz-feedback p {
+    line-height: 1.7;
+    margin: 0;
+}
+
+.lesson-content {
+    margin: 0 auto;
+    max-width: 46rem;
+}
+
+.lesson-text-block {
+    margin: 2rem 0;
+}
+
+.lesson-text-block h2 {
+    font-size: 1.45rem;
+    margin: 0 0 0.65rem;
+}
+
+.lesson-text-block p {
+    font-size: 1.05rem;
+}
+
+.lesson-figure {
+    margin: 2.25rem 0;
+}
+
+.lesson-figure img {
+    border: 1px solid var(--border-colour);
+    border-radius: 0.5rem;
+    display: block;
+    height: auto;
+    width: 100%;
+}
+
+.lesson-figure figcaption {
+    color: var(--muted-text);
+    font-size: 0.9rem;
+    margin-top: 0.6rem;
+    text-align: center;
+}
+
+.lesson-callout {
+    background: var(--knowledge-point-background);
+    border-left: 0.3rem solid var(--t2s-true-blue);
+    border-radius: 0.35rem;
+    margin: 2rem 0;
+    padding: 1rem 1.25rem;
+}
+
+.lesson-callout.warning {
+    background: var(--warning-background);
+    border-left-color: var(--accent-colour);
+}
+
+.lesson-callout h2 {
+    font-size: 1rem;
+    margin: 0 0 0.35rem;
+}
+
+.knowledge-check {
+    background: var(--surface-background);
+    border: 1px solid var(--border-colour);
+    border-radius: 0.65rem;
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 6%);
+    margin: 3rem auto 0;
+    max-width: 46rem;
+    padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.knowledge-check-header {
+    align-items: flex-start;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+}
+
+.knowledge-check-header h2 {
+    margin: 0;
+}
+
+.quiz-progress {
+    color: var(--muted-text);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.quiz-question {
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 1.5rem 0 1rem;
+}
+
+.quiz-options {
+    border: 0;
+    display: grid;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+}
+
+.quiz-option {
+    align-items: flex-start;
+    background: var(--page-background);
+    border: 1px solid var(--border-colour);
+    border-radius: 0.4rem;
+    cursor: pointer;
+    display: flex;
+    gap: 0.75rem;
+    line-height: 1.5;
+    padding: 0.8rem 0.9rem;
+}
+
+.quiz-option:hover {
+    border-color: var(--link-colour);
+}
+
+.quiz-option:has(input:checked) {
+    border-color: var(--link-colour);
+    box-shadow: 0 0 0 1px var(--link-colour);
+}
+
+.quiz-option input {
+    accent-color: var(--link-colour);
+    flex: 0 0 auto;
+    height: 1.1rem;
+    margin: 0.15rem 0 0;
+    width: 1.1rem;
+}
+
+.quiz-options:disabled .quiz-option {
+    cursor: default;
+}
+
+.quiz-button {
+    background: var(--accent-colour);
+    border: 0;
+    border-radius: 0.4rem;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    margin-top: 1.25rem;
+    padding: 0.75rem 1.1rem;
+}
+
+.quiz-button:hover:not(:disabled) {
+    filter: brightness(0.92);
+}
+
+.quiz-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.quiz-feedback {
+    border-radius: 0.4rem;
+    line-height: 1.5;
+    margin-top: 1.25rem;
+    padding: 0.9rem 1rem;
+}
+
+.quiz-feedback p {
+    margin-top: 0.3rem;
+}
+
+.quiz-feedback.correct,
+.quiz-complete {
+    background: var(--correct-background);
+}
+
+.quiz-feedback.incorrect {
+    background: var(--incorrect-background);
+}
+
+.quiz-complete {
+    border-radius: 0.4rem;
+    padding: 1rem;
+}
+
+.quiz-complete h2 {
+    margin-top: 0;
+}
+
+.quiz-complete p:last-child {
+    margin-bottom: 0;
+}
+
+.lesson-status,
+.lesson-load-error,
+.lesson-content-error {
+    margin: 2rem auto;
+    max-width: 46rem;
+}
+
+.lesson-load-error,
+.lesson-content-error {
+    background: var(--warning-background);
+    border-left: 0.3rem solid var(--accent-colour);
+    border-radius: 0.35rem;
+    padding: 1rem 1.25rem;
+}
+
+.visually-hidden {
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+@media (max-width: 36rem) {
+    .knowledge-check-header {
+        display: block;
+    }
+
+    .quiz-progress {
+        display: inline-block;
+        margin-top: 0.5rem;
+    }
 }
 
 h1, h2, h3, h4, h5, h6 {

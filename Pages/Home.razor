@@ -1,7 +1,246 @@
 ﻿@page "/"
+@inject LessonService LessonService
+@inject NavigationManager Navigation
 
-<PageTitle>Home</PageTitle>
+<PageTitle>@(lesson?.Title ?? "Lesson 1") | Radar Trainer</PageTitle>
 
-<h1>Hello, world!</h1>
+@if (isLoading)
+{
+    <p class="lesson-status" role="status">Loading lesson…</p>
+}
+else if (!string.IsNullOrWhiteSpace(loadError))
+{
+    <section class="lesson-load-error" role="alert">
+        <h1>Lesson unavailable</h1>
+        <p>@loadError</p>
+    </section>
+}
+else if (lesson is not null)
+{
+    <article class="lesson-page">
+        <header class="lesson-heading">
+            <p class="lesson-kicker">@lesson.CourseId.Replace('-', ' ') · Lesson @lesson.Number</p>
+            <h1>@lesson.Title</h1>
+            <p class="lesson-subtitle">@lesson.Subtitle</p>
+        </header>
 
-Welcome to your new app.
+        <section class="learning-objective" aria-labelledby="objective-heading">
+            <h2 id="objective-heading">Learning objective</h2>
+            <p>@lesson.LearningObjective</p>
+        </section>
+
+        <div class="lesson-content">
+            @foreach (var block in lesson.ContentBlocks)
+            {
+                @switch (block.Type.ToLowerInvariant())
+                {
+                    case "text":
+                        <section class="lesson-text-block">
+                            @if (!string.IsNullOrWhiteSpace(block.Heading))
+                            {
+                                <h2>@block.Heading</h2>
+                            }
+                            <p>@block.Content</p>
+                        </section>
+                        break;
+                    case "image":
+                        <figure class="lesson-figure">
+                            <img src="@GetAssetUrl(block.ImagePath)" alt="@block.AltText" loading="lazy" />
+                            @if (!string.IsNullOrWhiteSpace(block.Caption))
+                            {
+                                <figcaption>@block.Caption</figcaption>
+                            }
+                        </figure>
+                        break;
+                    case "knowledgepoint":
+                    case "note":
+                        <aside class="lesson-callout @GetCalloutClass(block.NoteType ?? block.Type)" aria-label="@block.Title">
+                            @if (!string.IsNullOrWhiteSpace(block.Title))
+                            {
+                                <h2>@block.Title</h2>
+                            }
+                            <p>@block.Content</p>
+                        </aside>
+                        break;
+                    default:
+                        <p class="lesson-content-error" role="note">Unsupported lesson content type: @block.Type</p>
+                        break;
+                }
+            }
+        </div>
+
+        @if (knowledgeChecks.Count > 0)
+        {
+            <section class="knowledge-check" aria-labelledby="knowledge-check-heading">
+                @if (isQuizComplete)
+                {
+                    <div class="quiz-complete" role="status">
+                        <p class="lesson-kicker">Lesson complete</p>
+                        <h2 id="knowledge-check-heading">Knowledge check complete</h2>
+                        <p>You answered @score of @knowledgeChecks.Count question(s) correctly.</p>
+                    </div>
+                }
+                else
+                {
+                    var question = knowledgeChecks[currentQuestionIndex];
+                    <div class="knowledge-check-header">
+                        <div>
+                            <p class="lesson-kicker">Question @(currentQuestionIndex + 1) of @knowledgeChecks.Count</p>
+                            <h2 id="knowledge-check-heading">@question.Title</h2>
+                        </div>
+                        <span class="quiz-progress">@score correct</span>
+                    </div>
+                    <p class="quiz-question">@question.QuestionText</p>
+
+                    @if (IsSingleChoice(question) || IsMultipleChoice(question))
+                    {
+                        <fieldset class="quiz-options" disabled="@isSubmitted">
+                            <legend class="visually-hidden">
+                                @(IsMultipleChoice(question) ? "Select all correct answers" : "Select one answer")
+                            </legend>
+                            @foreach (var option in question.Options)
+                            {
+                                var inputId = $"answer-{currentQuestionIndex}-{option.Id}";
+                                <label class="quiz-option" for="@inputId">
+                                    <input id="@inputId"
+                                           type="@(IsMultipleChoice(question) ? "checkbox" : "radio")"
+                                           name="lesson-question-@currentQuestionIndex"
+                                           checked="@selectedAnswers.Contains(option.Id)"
+                                           @onchange="() => ToggleAnswer(option.Id)" />
+                                    <span>@option.Text</span>
+                                </label>
+                            }
+                        </fieldset>
+                    }
+                    else
+                    {
+                        <p class="lesson-content-error" role="alert">This question uses an unsupported answer type: @question.QuestionType</p>
+                    }
+
+                    @if (isSubmitted)
+                    {
+                        <div class="quiz-feedback @(answerWasCorrect ? "correct" : "incorrect")" role="status">
+                            <strong>@(answerWasCorrect ? "Correct" : "Not quite")</strong>
+                            <p>@question.Explanation</p>
+                        </div>
+                        <button class="quiz-button" type="button" @onclick="ContinueQuiz">
+                            @(currentQuestionIndex + 1 == knowledgeChecks.Count ? "Finish knowledge check" : "Next question")
+                        </button>
+                    }
+                    else if (IsSingleChoice(question) || IsMultipleChoice(question))
+                    {
+                        <button class="quiz-button" type="button" disabled="@(selectedAnswers.Count == 0)" @onclick="SubmitAnswer">
+                            Check answer
+                        </button>
+                    }
+                }
+            </section>
+        }
+    </article>
+}
+
+@code {
+    private Lesson? lesson;
+    private List<KnowledgeCheck> knowledgeChecks = [];
+    private readonly HashSet<int> selectedAnswers = [];
+    private bool isLoading = true;
+    private bool isSubmitted;
+    private bool answerWasCorrect;
+    private bool isQuizComplete;
+    private int currentQuestionIndex;
+    private int score;
+    private string? loadError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var loadedLesson = await LessonService.GetLessonAsync("lesson01");
+            lesson = loadedLesson;
+            knowledgeChecks = loadedLesson.KnowledgeChecks.Count > 0
+                ? loadedLesson.KnowledgeChecks
+                : loadedLesson.KnowledgeCheck is not null ? [loadedLesson.KnowledgeCheck] : [];
+        }
+        catch (HttpRequestException exception)
+        {
+            loadError = $"The lesson could not be downloaded. {exception.Message}";
+        }
+        catch (System.Text.Json.JsonException exception)
+        {
+            loadError = $"The lesson data could not be read. {exception.Message}";
+        }
+        catch (InvalidDataException exception)
+        {
+            loadError = exception.Message;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private string GetAssetUrl(string? assetPath)
+    {
+        if (string.IsNullOrWhiteSpace(assetPath))
+        {
+            return string.Empty;
+        }
+
+        return new Uri(new Uri(Navigation.BaseUri), assetPath.TrimStart('/')).ToString();
+    }
+
+    private static string GetCalloutClass(string calloutType) =>
+        calloutType.Equals("warning", StringComparison.OrdinalIgnoreCase) ? "warning" : "knowledge-point";
+
+    private static bool IsSingleChoice(KnowledgeCheck question) =>
+        question.QuestionType.Equals("singleChoice", StringComparison.OrdinalIgnoreCase);
+
+    private static bool IsMultipleChoice(KnowledgeCheck question) =>
+        question.QuestionType.Equals("multipleChoice", StringComparison.OrdinalIgnoreCase);
+
+    private void ToggleAnswer(int answerId)
+    {
+        if (isSubmitted)
+        {
+            return;
+        }
+
+        var question = knowledgeChecks[currentQuestionIndex];
+        if (IsSingleChoice(question))
+        {
+            selectedAnswers.Clear();
+            selectedAnswers.Add(answerId);
+        }
+        else if (!selectedAnswers.Add(answerId))
+        {
+            selectedAnswers.Remove(answerId);
+        }
+    }
+
+    private void SubmitAnswer()
+    {
+        var question = knowledgeChecks[currentQuestionIndex];
+        answerWasCorrect = IsSingleChoice(question)
+            ? question.CorrectAnswerId is int correctAnswerId && selectedAnswers.SetEquals([correctAnswerId])
+            : question.CorrectAnswerIds.Count > 0 && selectedAnswers.SetEquals(question.CorrectAnswerIds);
+        isSubmitted = true;
+        if (answerWasCorrect)
+        {
+            score++;
+        }
+    }
+
+    private void ContinueQuiz()
+    {
+        if (currentQuestionIndex + 1 == knowledgeChecks.Count)
+        {
+            isQuizComplete = true;
+            return;
+        }
+
+        currentQuestionIndex++;
+        selectedAnswers.Clear();
+        isSubmitted = false;
+        answerWasCorrect = false;
+    }
+}
