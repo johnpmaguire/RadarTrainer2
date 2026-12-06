@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="title desc">
+  <title id="title">Standby and transmit radar modes</title>
+  <desc id="desc">A comparison shows the scanner inactive in standby and sending pulses in transmit mode.</desc>
+  <rect width="1000" height="460" rx="12" fill="#d2f4ff"/>
+  <g font-family="sans-serif" text-anchor="middle" fill="#1b3049">
+	<text x="250" y="70" font-size="30" font-weight="bold">STANDBY</text><text x="750" y="70" font-size="30" font-weight="bold">TRANSMIT</text>
+	<text x="250" y="400" font-size="22">Ready, not transmitting</text><text x="750" y="400" font-size="22">Scanner transmitting pulses</text>
+  </g>
+  <path d="M80 300 H420 L385 335 H115Z M205 300 V225 H295 V300Z" fill="#1b3049"/>
+  <path d="M580 300 H920 L885 335 H615Z M705 300 V225 H795 V300Z" fill="#1b3049"/>
+  <rect x="195" y="210" width="110" height="15" rx="7" fill="#1b3049"/><rect x="695" y="210" width="110" height="15" rx="7" fill="#1b3049"/>
+  <g fill="none" stroke="#054f93" stroke-width="6"><path d="M810 210 Q850 170 810 130"/><path d="M830 220 Q895 160 830 100"/><path d="M190 210 L170 190" opacity=".25"/></g>
+</svg>

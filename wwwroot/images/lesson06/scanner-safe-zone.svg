@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" role="img" aria-labelledby="title desc">
+  <title id="title">Keep clear of an active scanner</title>
+  <desc id="desc">A plan view illustrates keeping crew clear of the area immediately around a transmitting scanner. Follow the manufacturer's safety distances and vessel procedures.</desc>
+  <rect width="1000" height="460" rx="12" fill="#d2f4ff"/>
+  <rect x="90" y="60" width="420" height="340" rx="110" fill="#8eacc4" opacity=".55"/>
+  <ellipse cx="300" cy="230" rx="170" ry="125" fill="#ca5708" opacity=".28" stroke="#ca5708" stroke-width="5" stroke-dasharray="12 9"/>
+  <path d="M190 295 H410 L375 335 H225Z" fill="#1b3049"/>
+  <path d="M275 295 V230 H325 V295Z" fill="#1b3049"/>
+  <rect x="250" y="215" width="100" height="14" rx="7" fill="#1b3049"/>
+  <circle cx="300" cy="150" r="18" fill="#054f93"/>
+  <g fill="#1b3049" font-family="sans-serif" font-size="24">
+	<text x="550" y="150">Do not linger close</text><text x="550" y="190">to an active scanner.</text>
+	<text x="550" y="265">Use the manufacturer's</text><text x="550" y="305">guidance and vessel</text><text x="550" y="345">safety procedures.</text>
+	<text x="35" y="435" font-size="19">Illustrative only — not a defined safety distance</text>
+  </g>
+</svg>

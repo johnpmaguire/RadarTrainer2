@@ -2,13 +2,80 @@
   "id": "lesson06",
   "courseId": "marine-radar",
   "number": 6,
-  "title": "TX/STBY",
-  "subtitle": "",
-  "learningObjective": "",
+  "title": "Radar Transmission Safety",
+  "subtitle": "Understanding Safe Radar Operation",
+  "learningObjective": "Understand the safety precautions that apply when operating marine radar equipment.",
   "contentBlocks": [
     {
       "type": "text",
-      "content": "Lesson content is coming soon."
+      "heading": "Radar Transmits Energy",
+      "content": "Marine radar works by transmitting pulses of radio-frequency energy from the scanner. These pulses travel away from the vessel, strike objects and return as echoes that the radar can display."
+    },
+    {
+      "type": "image",
+      "imagePath": "images/lesson06/radar-beam.svg",
+      "altText": "A radar scanner on a vessel transmits a narrow pulse horizontally towards a distant target.",
+      "caption": "The radar scanner transmits pulses of energy in the direction it is pointing."
+    },
+    {
+      "type": "knowledgePoint",
+      "title": "Knowledge Point",
+      "content": "The radar scanner only transmits when the radar is operating in Transmit mode."
+    },
+    {
+      "type": "text",
+      "heading": "Avoid The Radar Beam",
+      "content": "Crew members should avoid standing directly in front of a transmitting radar scanner at close range. Follow the equipment manufacturer's guidance and vessel procedures; avoid unnecessary exposure."
+    },
+    {
+      "type": "image",
+      "imagePath": "images/lesson06/scanner-safe-zone.svg",
+      "altText": "A plan view illustrates keeping crew clear of the area immediately around an active scanner. It is not a defined safety distance.",
+      "caption": "Avoid remaining directly in front of a transmitting scanner; follow the manufacturer's safety guidance."
+    },
+    {
+      "type": "text",
+      "heading": "Working Aloft",
+      "content": "Particular care should be taken when climbing the mast or working close to the radar scanner. Before carrying out maintenance or going aloft, place the scanner in Standby mode or switch it off in accordance with the manufacturer's instructions and vessel procedures."
+    },
+    {
+      "type": "fact",
+      "title": "Did You Know?",
+      "content": "The radar beam is generally directed close to horizontal so it can detect objects around the vessel."
+    },
+    {
+      "type": "text",
+      "heading": "Standby And Transmit Modes",
+      "content": "Modern marine radars usually provide Standby and Transmit modes. In Standby mode the equipment remains ready for use but is not transmitting. In Transmit mode the scanner is actively producing radar pulses and receiving echoes."
+    },
+    {
+      "type": "image",
+      "imagePath": "images/lesson06/standby-vs-transmit.svg",
+      "altText": "A comparison shows a scanner not transmitting in Standby and sending pulses in Transmit mode.",
+      "caption": "Understanding the difference between Standby and Transmit is an important safety practice."
+    },
+    {
+      "type": "text",
+      "heading": "Follow Vessel Procedures",
+      "content": "Always follow the manufacturer's guidance and any vessel operating procedures. Crew members should know how to identify whether the radar is transmitting before working near the scanner."
+    },
+    {
+      "type": "warning",
+      "title": "Important",
+      "content": "Before climbing the mast or carrying out maintenance near the scanner, ensure the radar is in Standby mode or switched off, following the equipment instructions and vessel procedures."
     }
-  ]
+  ],
+  "knowledgeCheck": {
+    "title": "Knowledge Check",
+    "questionType": "singleChoice",
+    "questionText": "What should be done before climbing the mast near a radar scanner?",
+    "options": [
+      { "id": 1, "text": "Increase the radar range." },
+      { "id": 2, "text": "Switch the display brightness to minimum." },
+      { "id": 3, "text": "Place the radar into Standby mode or switch it off." },
+      { "id": 4, "text": "Increase the gain setting." }
+    ],
+    "correctAnswerId": 3,
+    "explanation": "The radar should not be transmitting while personnel are working close to the scanner. Use Standby mode or switch it off in accordance with vessel procedures and the manufacturer's instructions."
+  }
 }

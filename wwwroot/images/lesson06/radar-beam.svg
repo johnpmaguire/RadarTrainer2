@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" role="img" aria-labelledby="title desc">
+  <title id="title">Radar scanner transmitting a beam</title>
+  <desc id="desc">A radar scanner on a vessel transmits a narrow pulse horizontally towards a distant target.</desc>
+  <defs>
+	<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="#054f93"/></marker>
+  </defs>
+  <rect width="1000" height="440" rx="12" fill="#d2f4ff"/>
+  <rect y="330" width="1000" height="110" fill="#8eacc4"/>
+  <path d="M90 310 H320 L290 340 H120Z" fill="#1b3049"/>
+  <path d="M180 310 V215 H220 V310Z" fill="#1b3049"/>
+  <rect x="145" y="200" width="110" height="16" rx="8" fill="#1b3049"/>
+  <path d="M255 208 H790" stroke="#054f93" stroke-width="6" stroke-dasharray="16 10" marker-end="url(#arrow)"/>
+  <path d="M810 295 H925 L905 330 H830Z" fill="#1b3049"/>
+  <g fill="#1b3049" font-family="sans-serif" font-size="25" text-anchor="middle">
+	<text x="200" y="385">Scanner</text><text x="865" y="385">Target</text><text x="520" y="180">Transmitted pulse</text>
+	<text x="30" y="425" text-anchor="start" font-size="20">Schematic illustration</text>
+  </g>
+</svg>

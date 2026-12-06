@@ -9,13 +9,14 @@
         { "id": "lesson02", "number": 2, "title": "How RADAR Works" },
         { "id": "lesson03", "number": 3, "title": "What Can RADAR See?" },
         { "id": "lesson04", "number": 4, "title": "What RADAR Cannot See" },
-        { "id": "lesson05", "number": 5, "title": "RADAR Detection Range" }
+        { "id": "lesson05", "number": 5, "title": "RADAR Detection Range" },
+        { "id": "lesson06", "number": 6, "title": "Radar Transmission Safety" }
       ]
     },
     {
       "title": "Radar Operation",
       "lessons": [
-        { "id": "lesson06", "number": 6, "title": "TX/STBY" }
+        { "id": "lesson07", "number": 7, "title": "TX/STBY" }
       ]
     }
   ]
