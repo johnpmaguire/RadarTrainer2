@@ -50,7 +50,7 @@ else
         try
         {
             course = await LessonService.GetCourseAsync(disposal.Token);
-            scenario = await ScenarioService.GetScenarioAsync("beaker-bay", disposal.Token);
+            scenario = await ScenarioService.GetScenarioAsync("harbour-approach", disposal.Token);
             Refresh();
             _ = RunClockAsync();
         }

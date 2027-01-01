@@ -1,0 +1,52 @@
+{
+  "id": "training-harbour",
+  "name": "Port Merrow (fictional)",
+  "widthNm": 24,
+  "heightNm": 20,
+  "land": [
+    {
+      "name": "Mainland",
+      "points": [
+        [-3, -3], [27, -3], [27, 4.4], [24, 4.6], [21.5, 5.2], [19.6, 4.3], [18, 5.6], [16.2, 6.4], [15.4, 7.9], [14.3, 8.1],
+        [13.6, 7.2], [12.4, 6.9], [11.6, 7.3], [11.45, 6.7], [12.1, 6.25], [11.9, 5.5], [11.0, 5.2], [10.2, 5.6], [10.1, 6.35],
+        [10.75, 6.75], [10.7, 7.35], [9.4, 7.2], [8.2, 8.0], [7.1, 8.9], [6.0, 8.5], [5.6, 7.4], [4.0, 6.6], [2.6, 7.5],
+        [1.2, 7.0], [-3, 7.8]
+      ]
+    },
+    { "name": "Kittiwake Island", "points": [ [6.7, 11.0], [7.5, 10.7], [8.3, 11.2], [8.1, 11.9], [7.2, 12.2], [6.6, 11.7] ] },
+    { "name": "The Calf", "points": [ [8.55, 12.35], [8.9, 12.25], [9.0, 12.55], [8.65, 12.7] ] },
+    { "name": "Merrow Rock", "points": [ [12.62, 9.42], [12.78, 9.38], [12.86, 9.52], [12.7, 9.62], [12.58, 9.54] ] },
+    { "name": "Seal Island", "points": [ [15.5, 10.5], [16.4, 10.1], [17.1, 10.7], [16.7, 11.5], [15.7, 11.3] ] },
+    { "name": "Eastern Cape", "points": [ [27, 11.4], [22.0, 12.6], [20.2, 13.4], [19.4, 15.0], [20.6, 15.8], [20.9, 17.4], [27, 18.5] ] },
+    { "name": "South Shore", "points": [ [-3, 16.4], [2.5, 16.8], [4.6, 17.9], [6.8, 17.2], [9.0, 18.4], [13.0, 19.2], [16.0, 18.2], [18.5, 19.6], [19, 23], [-3, 23] ] }
+  ],
+  "shoals": [
+    { "name": "West Bank", "points": [ [8.5, 9.7], [9.5, 9.3], [10.2, 9.9], [9.7, 10.7], [8.8, 10.6] ] },
+    { "name": "East Bank", "points": [ [13.4, 8.6], [14.6, 8.5], [15.2, 9.2], [14.1, 9.6], [13.3, 9.2] ] }
+  ],
+  "structures": [
+    { "name": "West breakwater", "points": [ [10.7, 7.35], [10.85, 7.5], [11.02, 7.52] ] },
+    { "name": "East breakwater", "points": [ [11.6, 7.3], [11.45, 7.5], [11.28, 7.52] ] },
+    { "name": "Marina pontoon", "points": [ [10.25, 5.9], [10.75, 5.9] ] }
+  ],
+  "marks": [
+    { "type": "lighthouse", "x": 12.72, "y": 9.5, "label": "Merrow Rock Fl.10s", "strength": 0.95 },
+    { "type": "beacon", "x": 11.02, "y": 7.52, "label": "", "strength": 0.8 },
+    { "type": "beacon", "x": 11.28, "y": 7.52, "label": "", "strength": 0.8 },
+    { "type": "port", "x": 10.9, "y": 8.3, "label": "2", "strength": 0.62 },
+    { "type": "starboard", "x": 11.45, "y": 8.3, "label": "1", "strength": 0.62 },
+    { "type": "port", "x": 11.05, "y": 9.2, "label": "4", "strength": 0.62 },
+    { "type": "starboard", "x": 11.6, "y": 9.2, "label": "3", "strength": 0.62 },
+    { "type": "safeWater", "x": 12.15, "y": 10.5, "label": "Merrow Fairway", "strength": 0.65 },
+    { "type": "cardinalSouth", "x": 9.4, "y": 10.85, "label": "West Bank", "strength": 0.6 }
+  ],
+  "labels": [
+    { "text": "PORT MERROW", "x": 11.0, "y": 4.8, "kind": "land" },
+    { "text": "GANNET HEAD", "x": 14.6, "y": 6.9, "kind": "land" },
+    { "text": "Kittiwake I.", "x": 7.45, "y": 11.45, "kind": "land" },
+    { "text": "Seal I.", "x": 16.3, "y": 10.8, "kind": "land" },
+    { "text": "GANNET SOUND", "x": 14.0, "y": 13.5, "kind": "sea" },
+    { "text": "West Bank", "x": 9.35, "y": 10.05, "kind": "sea" },
+    { "text": "East Bank", "x": 14.25, "y": 9.05, "kind": "sea" }
+  ]
+}

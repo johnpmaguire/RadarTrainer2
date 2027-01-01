@@ -5,9 +5,6 @@ namespace RadarTrainer.Services.Simulator;
 // A deliberately simplified model for teaching the effect of the controls. It is not radar physics.
 public sealed class RadarSimulationEngine
 {
-    private const double ShadowDepthNm = 0.08;
-    private const double CoastRadiusNm = 0.017;
-
     public void Advance(RadarScenario scenario, SimulatorState state, double realSeconds)
     {
         if (!state.IsRunning)
@@ -29,19 +26,55 @@ public sealed class RadarSimulationEngine
         var (x, y, heading) = Locate(scenario, travelled);
         var range = state.RangeNm;
 
+        var arrived = travelled >= RouteLength(scenario) - 1e-6;
+        TargetTrack? track = null;
+        var echoes = state.IsTransmitting
+            ? BuildEchoes(scenario, state, x, y, (target, targetX, targetY) =>
+                track = Track(target, targetX, targetY, x, y, heading, arrived ? 0 : scenario.SpeedKnots))
+            : [];
+
         return new RadarPicture(
             x, y, heading, range,
             RingSpacingNm: range <= 0.5 ? range / 2 : range / 3,
             state.IsTransmitting,
             state.IsRunning,
-            Arrived: travelled >= RouteLength(scenario) - 1e-6,
-            state.IsTransmitting ? BuildEchoes(scenario, state, x, y) : []);
+            arrived,
+            echoes,
+            track);
     }
 
-    private static double[] BuildEchoes(RadarScenario scenario, SimulatorState state, double x, double y)
+    // Ideal values from the scenario itself; a real radar estimates them from repeated, imperfect plots.
+    private static TargetTrack Track(
+        ScenarioTarget target, double targetX, double targetY, double x, double y, double heading, double speedKnots)
     {
-        // Covers the corners of a wide display as well as the outer range ring.
-        var limit = state.RangeNm * 2;
+        var (targetEast, targetSouth) = Velocity(target.CourseDegrees, target.SpeedKnots);
+        var (ownEast, ownSouth) = Velocity(heading, speedKnots);
+        var east = targetX - x;
+        var south = targetY - y;
+        var relativeEast = targetEast - ownEast;
+        var relativeSouth = targetSouth - ownSouth;
+        var relativeSpeedSquared = relativeEast * relativeEast + relativeSouth * relativeSouth;
+        var hours = relativeSpeedSquared < 1e-9
+            ? 0
+            : -(east * relativeEast + south * relativeSouth) / relativeSpeedSquared;
+        var closest = Math.Max(0, hours);
+
+        return new TargetTrack(
+            target.Name, targetX, targetY, target.CourseDegrees, target.SpeedKnots,
+            CpaNm: Distance(east + relativeEast * closest, south + relativeSouth * closest),
+            TcpaSeconds: hours < 0 ? null : hours * 3600);
+    }
+
+    private static (double East, double South) Velocity(double courseDegrees, double speedKnots)
+    {
+        var radians = courseDegrees * Math.PI / 180;
+        return (Math.Sin(radians) * speedKnots, -Math.Cos(radians) * speedKnots);
+    }
+
+    private static double[] BuildEchoes(
+        RadarScenario scenario, SimulatorState state, double x, double y,
+        Action<ScenarioTarget, double, double> onMovingTargetDetected)
+    {
         var threshold = 0.9 - state.Gain * 0.009;
         var seaPenalty = state.SeaClutter / 100.0 * 0.75;
         var rainPenalty = state.RainClutter / 100.0;
@@ -54,11 +87,25 @@ public sealed class RadarSimulationEngine
         // Land hides whatever lies behind it on the same bearing.
         var nearestLand = new double[360];
         Array.Fill(nearestLand, double.MaxValue);
-        foreach (var point in scenario.Coast)
+
+        // Longer ranges need less coastline detail and larger marks to stay visible.
+        var samples = scenario.Chart.CoastSamples;
+        var stride = Math.Max(1, (int)Math.Round(state.RangeNm * 0.008 / ChartBuilder.SampleSpacingNm));
+        var coastRadius = Math.Max(0.017, state.RangeNm * 0.006);
+        var shadowDepth = Math.Max(0.08, state.RangeNm * 0.02);
+        var coast = new List<double[]>();
+        for (var i = 0; i < samples.Count; i += stride)
         {
+            var point = samples[i];
             var distance = Distance(point[0] - x, point[1] - y);
+            if (distance > state.RangeNm)
+            {
+                continue;
+            }
+
+            coast.Add(point);
             var bin = Bearing(point[0] - x, point[1] - y);
-            var halfWidth = (int)Math.Ceiling(Math.Atan2(CoastRadiusNm, distance) * 180 / Math.PI);
+            var halfWidth = (int)Math.Ceiling(Math.Atan2(coastRadius, distance) * 180 / Math.PI);
             for (var offset = -halfWidth; offset <= halfWidth; offset++)
             {
                 var index = (bin + offset + 360) % 360;
@@ -66,12 +113,12 @@ public sealed class RadarSimulationEngine
             }
         }
 
-        void Add(double echoX, double echoY, double strength, double radius, double rainLoss)
+        bool Add(double echoX, double echoY, double strength, double radius, double rainLoss)
         {
             var distance = Distance(echoX - x, echoY - y);
-            if (distance > limit || distance > nearestLand[Bearing(echoX - x, echoY - y)] + ShadowDepthNm)
+            if (distance > state.RangeNm || distance > nearestLand[Bearing(echoX - x, echoY - y)] + shadowDepth)
             {
-                return;
+                return false;
             }
 
             if (distance < seaRadius)
@@ -80,20 +127,35 @@ public sealed class RadarSimulationEngine
             }
 
             strength -= rainLoss;
-            if (strength >= threshold)
+            if (strength < threshold)
             {
-                echoes.AddRange([Math.Round(echoX, 3), Math.Round(echoY, 3), Math.Round(Math.Min(1, strength), 2), radius]);
+                return false;
             }
+
+            echoes.AddRange([Math.Round(echoX, 3), Math.Round(echoY, 3), Math.Round(Math.Min(1, strength), 2), radius]);
+            return true;
         }
 
-        foreach (var point in scenario.Coast)
+        foreach (var point in coast)
         {
-            Add(point[0], point[1], point[2], CoastRadiusNm, rainPenalty * 0.2);
+            Add(point[0], point[1], point[2], coastRadius, rainPenalty * 0.2);
+        }
+
+        foreach (var mark in scenario.Chart.Marks)
+        {
+            Add(mark.X, mark.Y, mark.Strength, Math.Max(0.015, state.RangeNm * 0.008), rainPenalty * 0.25);
         }
 
         foreach (var target in scenario.Targets)
         {
-            Add(target.X, target.Y, target.Strength, target.RadiusNm, rainPenalty * 0.25);
+            var (east, south) = Velocity(target.CourseDegrees, target.SpeedKnots);
+            var targetX = target.X + east * state.ElapsedSeconds / 3600;
+            var targetY = target.Y + south * state.ElapsedSeconds / 3600;
+            var radius = Math.Max(target.RadiusNm, state.RangeNm * 0.009);
+            if (Add(targetX, targetY, target.Strength, radius, rainPenalty * 0.25) && target.SpeedKnots > 0)
+            {
+                onMovingTargetDetected(target, targetX, targetY);
+            }
         }
 
         if (scenario.Rain is { } rain)
@@ -102,7 +164,7 @@ public sealed class RadarSimulationEngine
             for (var i = 0; i < 260; i++)
             {
                 var (dx, dy) = RandomOffset(rainRandom, rain.RadiusNm);
-                Add(rain.X + dx, rain.Y + dy, 0.35 + rainRandom.NextDouble() * 0.4, 0.022, rainPenalty * 0.75);
+                Add(rain.X + dx, rain.Y + dy, 0.35 + rainRandom.NextDouble() * 0.4, Math.Max(0.022, state.RangeNm * 0.008), rainPenalty * 0.75);
             }
         }
 
@@ -114,9 +176,9 @@ public sealed class RadarSimulationEngine
         }
 
         // Too much gain fills the picture with receiver noise.
-        for (var i = 0; i < (state.Gain - 65) * 30; i++)
+        for (var i = 0; i < (state.Gain - 65) * 13; i++)
         {
-            var (dx, dy) = RandomOffset(random, state.RangeNm * 1.5);
+            var (dx, dy) = RandomOffset(random, state.RangeNm);
             echoes.AddRange([
                 Math.Round(x + dx, 3), Math.Round(y + dy, 3),
                 0.3 + Math.Round(random.NextDouble() * 0.3, 2), state.RangeNm * 0.007]);

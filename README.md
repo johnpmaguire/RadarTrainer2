@@ -42,9 +42,9 @@ Use camelCase JSON property names. Store questions in a `knowledgeChecks` array,
 
 The `simulator` page is a simplified training display, not a navigation aid. `Services\Simulator\RadarSimulationEngine.cs` decides what is visible and `wwwroot\js\radarRenderer.js` only draws it.
 
-A scenario is a JSON file in `wwwroot\data\scenarios\`. Positions are in nautical miles from the top-left of the north-up chart image (x east, y south), so `chart.widthNm` and `chart.heightNm` set the scale. `route` is the vessel's track, `targets` and `rain` are simulated returns, and `coast` lists coastline echoes as `[x, y, strength]`. Replacing or rescaling the chart means updating these positions too.
+The chart is fictional. `wwwroot\data\charts\training-harbour.json` lists the outlines of land and shoals, structures, navigation marks and labels in nautical miles from the top-left (x east, y south). `ChartBuilder.cs` adds natural coastline detail and invented soundings, `chartPainter.js` draws it, and the radar returns come from the same coastline and marks, so editing a point updates both.
 
-The Beaker Bay chart is a photograph of an RYA training chart, scaled from the stated 2 x 0.5 NM size of the precautionary area (2 NM along its length). Confirm you have permission to publish it before deploying.
+A scenario is a JSON file in `wwwroot\data\scenarios\` that names its chart with `chartId`. `route` is the vessel's track, `targets` and `rain` are simulated returns (a target with `speedKnots` and `courseDegrees` moves, and the moving target's TMA figures are shown as ideal values with no tracking error).
 
 ## Deploy to GitHub Pages
 

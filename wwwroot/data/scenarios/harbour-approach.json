@@ -1,0 +1,14 @@
+{
+  "id": "harbour-approach",
+  "title": "Approach to Port Merrow",
+  "description": "Approach from Gannet Sound, follow the buoyed channel and enter the harbour. Reduce the range as you close the land, and see how gain and the clutter controls change what you can detect.",
+  "chartId": "training-harbour",
+  "speedKnots": 6,
+  "route": [ [12.9, 12.4], [12.0, 10.6], [11.3, 9.1], [11.15, 8.2], [11.15, 7.4], [11.1, 6.4], [11.0, 6.0] ],
+  "targets": [
+    { "name": "Fishing vessel", "x": 9.8, "y": 10.0, "strength": 0.75, "radiusNm": 0.025, "courseDegrees": 90, "speedKnots": 4 },
+    { "name": "Anchored yacht", "x": 11.95, "y": 9.7, "strength": 0.46, "radiusNm": 0.015 }
+  ],
+  "rain": { "x": 14.4, "y": 10.9, "radiusNm": 0.7 },
+  "seaClutterRadiusNm": 0.3
+}

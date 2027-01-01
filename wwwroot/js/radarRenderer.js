@@ -1,21 +1,23 @@
 // Drawing only: what is visible is decided by RadarSimulationEngine.
-export function createRadar(canvas, imagePath, chartWidthNm, chartHeightNm) {
+import { createChartPainter } from './chartPainter.js';
+
+export function createRadar(canvas, chart) {
     const context = canvas.getContext('2d');
     const echoLayer = document.createElement('canvas');
-    const chart = new Image();
+    // The chart only changes when the picture does, so it is not redrawn for every sweep frame.
+    const chartLayer = document.createElement('canvas');
+    const paintChart = createChartPainter(chart);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let picture = null;
     let sweep = 0;
     let lastTime = 0;
     let frame = 0;
 
-    chart.onload = () => draw();
-    chart.src = new URL(imagePath, document.baseURI).href;
-
     const resizeObserver = new ResizeObserver(() => {
         const ratio = window.devicePixelRatio || 1;
-        canvas.width = echoLayer.width = Math.round(canvas.clientWidth * ratio);
-        canvas.height = echoLayer.height = Math.round(canvas.clientHeight * ratio);
+        canvas.width = echoLayer.width = chartLayer.width = Math.round(canvas.clientWidth * ratio);
+        canvas.height = echoLayer.height = chartLayer.height = Math.round(canvas.clientHeight * ratio);
+        drawChart();
         drawEchoes();
         draw();
     });
@@ -31,6 +33,12 @@ export function createRadar(canvas, imagePath, chartWidthNm, chartHeightNm) {
             centreY: canvas.height / 2,
             ratio: canvas.width / (canvas.clientWidth || 1)
         };
+    }
+
+    function drawChart() {
+        if (!picture || chartLayer.width === 0) return;
+        const { scale, centreX, centreY, ratio } = view();
+        paintChart(chartLayer.getContext('2d'), centreX - picture.x * scale, centreY - picture.y * scale, scale, ratio);
     }
 
     function drawEchoes() {
@@ -68,23 +76,25 @@ export function createRadar(canvas, imagePath, chartWidthNm, chartHeightNm) {
 
         const { ringRadius, scale, centreX, centreY, ratio } = view();
         const night = document.documentElement.dataset.theme === 'night';
-        if (chart.complete && chart.naturalWidth > 0) {
-            context.drawImage(chart, centreX - picture.x * scale, centreY - picture.y * scale,
-                chartWidthNm * scale, chartHeightNm * scale);
-        }
+        context.drawImage(chartLayer, 0, 0);
         if (night) {
             context.fillStyle = 'rgb(2 10 20 / 55%)';
             context.fillRect(0, 0, canvas.width, canvas.height);
         }
 
         if (picture.transmitting) {
+            context.save();
+            context.beginPath();
+            context.arc(centreX, centreY, ringRadius, 0, Math.PI * 2);
+            context.clip();
             context.globalAlpha = 0.88;
             context.drawImage(echoLayer, 0, 0);
-            context.globalAlpha = 1;
+            context.restore();
             if (picture.running && !reducedMotion) drawSweep(centreX, centreY, ringRadius);
         }
 
         drawRings(centreX, centreY, scale, ratio, night);
+        if (picture.target) drawTrack(picture.target, centreX, centreY, scale, ratio, night);
         drawVessel(centreX, centreY, ratio);
         drawNorthArrow(ratio, night);
     }
@@ -116,6 +126,22 @@ export function createRadar(canvas, imagePath, chartWidthNm, chartHeightNm) {
             context.stroke();
             context.fillText(`${Number(distance.toFixed(2))} NM`, x, y + distance * scale - 5 * ratio);
         }
+    }
+
+    // A circle on the tracked target with a line showing where it will be in six minutes.
+    function drawTrack(target, centreX, centreY, scale, ratio, night) {
+        const x = centreX + (target.x - picture.x) * scale;
+        const y = centreY + (target.y - picture.y) * scale;
+        const course = target.courseDegrees * Math.PI / 180;
+        const length = target.speedKnots / 10 * scale;
+        const radius = 11 * ratio;
+        context.strokeStyle = night ? '#7dffb0' : '#004d26';
+        context.lineWidth = 2.5 * ratio;
+        context.beginPath();
+        context.arc(x, y, radius, 0, Math.PI * 2);
+        context.moveTo(x + Math.sin(course) * radius, y - Math.cos(course) * radius);
+        context.lineTo(x + Math.sin(course) * Math.max(radius, length), y - Math.cos(course) * Math.max(radius, length));
+        context.stroke();
     }
 
     function drawVessel(x, y, ratio) {
@@ -177,6 +203,7 @@ export function createRadar(canvas, imagePath, chartWidthNm, chartHeightNm) {
     return {
         update(next) {
             picture = next;
+            drawChart();
             drawEchoes();
             draw();
         },

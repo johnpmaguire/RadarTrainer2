@@ -17,7 +17,7 @@
 
 @code {
     [Parameter, EditorRequired] public RadarPicture Picture { get; set; } = default!;
-    [Parameter, EditorRequired] public ScenarioChart Chart { get; set; } = default!;
+    [Parameter, EditorRequired] public ChartGeometry Chart { get; set; } = default!;
 
     private ElementReference canvas;
     private IJSObjectReference? module;
@@ -25,7 +25,7 @@
     private bool isDisposed;
 
     private string Description =>
-        $"Radar overlay on a training chart, north up, range {Picture.RangeNm} nautical miles, vessel heading {Picture.Heading:000} degrees.";
+        $"Radar overlay on a fictional training chart, north up, range {Picture.RangeNm} nautical miles, vessel heading {Picture.Heading:000} degrees.";
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -33,7 +33,7 @@
         {
             module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/radarRenderer.js");
             if (isDisposed) return;
-            radar = await module.InvokeAsync<IJSObjectReference>("createRadar", canvas, Chart.Image, Chart.WidthNm, Chart.HeightNm);
+            radar = await module.InvokeAsync<IJSObjectReference>("createRadar", canvas, Chart);
         }
 
         if (radar is not null && !isDisposed)

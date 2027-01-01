@@ -15,9 +15,46 @@
         </div>
         <div>
             <dt>Scenario time</dt>
-            <dd>@TimeSpan.FromSeconds(ElapsedSeconds).ToString(@"mm\:ss")</dd>
+            <dd>@TimeSpan.FromSeconds(ElapsedSeconds).ToString(ElapsedSeconds < 3600 ? @"mm\:ss" : @"h\:mm\:ss")</dd>
         </div>
     </dl>
+
+    <p class="data-panel-title tma-title">Target (TMA)</p>
+    @if (Picture.Target is { } target)
+    {
+        <p class="tma-name">@target.Name</p>
+        <dl class="tma">
+            <div>
+                <dt>Course</dt>
+                <dd>@target.CourseDegrees.ToString("000")<small>°T</small></dd>
+            </div>
+            <div>
+                <dt>Speed</dt>
+                <dd>@target.SpeedKnots.ToString("0.0")<small>kn</small></dd>
+            </div>
+            <div>
+                <dt>Time to CPA</dt>
+                <dd>@(target.TcpaSeconds is { } seconds ? TimeSpan.FromSeconds(seconds).ToString(@"mm\:ss") : "Passed")</dd>
+            </div>
+            <div>
+                <dt>Distance at CPA</dt>
+                <dd>
+                    @if (target.TcpaSeconds is null)
+                    {
+                        @("–")
+                    }
+                    else
+                    {
+                        @target.CpaNm.ToString("0.00")<small>NM</small>
+                    }
+                </dd>
+            </div>
+        </dl>
+    }
+    else
+    {
+        <p class="tma-name">@(Picture.Transmitting ? "No moving target detected" : "Standby: no target data")</p>
+    }
 </section>
 
 @code {
