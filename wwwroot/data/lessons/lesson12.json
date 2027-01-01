@@ -1,0 +1,28 @@
+{
+  "id": "lesson12",
+  "courseId": "marine-radar",
+  "number": 12,
+  "title": "Range Scale",
+  "subtitle": "Choosing the Correct Area of View",
+  "learningObjective": "Understand how range scale affects target separation, display update speed and situational awareness.",
+  "contentBlocks": [
+    { "type": "text", "heading": "Range Scale Is Not Radar Power", "content": "The range scale controls the area shown on the radar display. Selecting a smaller scale enlarges nearby targets and makes short-range movement easier to assess. Selecting a larger scale includes more area but makes objects and nearby separation more difficult to judge precisely." },
+    { "type": "text", "heading": "Short-Range Use", "content": "Use a short range scale for close-quarters navigation, harbour approaches and monitoring nearby vessels. A short scale gives a detailed picture of the area immediately around the vessel and may reveal small targets that are not visible at the edge of a long-range display." },
+    { "type": "knowledgePoint", "title": "Knowledge Point", "content": "Changing range scale does not extend or reduce the physical radar horizon. It changes the portion of the horizon and nearby area that the display represents." },
+    { "type": "text", "heading": "Long-Range Use", "content": "Use a long range scale to maintain awareness of distant vessels, coastlines and developing weather. The display should be checked against nearby short-range targets, visual bearings and other navigation information as conditions require." },
+    { "type": "warning", "title": "Maintain Switching Discipline", "content": "A radar operator should regularly move between an appropriate long-range overview and a short-range working scale. Avoid relying on one range alone for both collision avoidance and navigation awareness." }
+  ],
+  "knowledgeCheck": {
+    "title": "Knowledge Check",
+    "questionType": "singleChoice",
+    "questionText": "What is the main benefit of switching to a short range scale in close quarters?",
+    "options": [
+      { "id": 1, "text": "Nearby targets appear larger and are easier to monitor" },
+      { "id": 2, "text": "The radar horizon becomes physically farther away" },
+      { "id": 3, "text": "Sea clutter is completely removed" },
+      { "id": 4, "text": "The vessel automatically changes course" }
+    ],
+    "correctAnswerId": 1,
+    "explanation": "A short range scale enlarges the close-range area of the display, making nearby targets and their relative movements easier to assess."
+  }
+}

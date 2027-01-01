@@ -1,0 +1,28 @@
+{
+  "id": "lesson09",
+  "courseId": "marine-radar",
+  "number": 9,
+  "title": "Sea Clutter",
+  "subtitle": "Reducing Unwanted Wave Returns",
+  "learningObjective": "Understand how sea clutter is produced and how sea-clutter controls can improve target detection close to the vessel.",
+  "contentBlocks": [
+    { "type": "text", "heading": "What Is Sea Clutter?", "content": "Sea clutter is the visual return produced when radar pulses reflect from waves and rough water. It is usually most noticeable close to the vessel and may form a dense ring or irregular area around the ship marker." },
+    { "type": "text", "heading": "Why It Changes", "content": "Sea clutter varies with wind, sea state, swell, range scale and the radar's direction relative to waves. Strong sea clutter can mask small targets, especially those close to the vessel or on the crest of nearby waves." },
+    { "type": "knowledgePoint", "title": "Knowledge Point", "content": "A sea-clutter control should be increased only enough to reveal targets through unwanted wave returns. Excessive reduction can remove useful weak echoes and should be avoided." },
+    { "type": "text", "heading": "Adjusting Sea Clutter", "content": "Start with a low or moderate setting and look for weak targets among the clutter. Increase the control gradually until wave returns are reduced without obvious loss of significant targets. Re-check as the vessel heading and sea state change." },
+    { "type": "warning", "title": "Do Not Tune Blindly", "content": "There is no universally correct sea-clutter setting. It must be balanced against gain, range scale and the need to retain low-level echoes." }
+  ],
+  "knowledgeCheck": {
+    "title": "Knowledge Check",
+    "questionType": "singleChoice",
+    "questionText": "Where is sea clutter usually most prominent?",
+    "options": [
+      { "id": 1, "text": "At the edge of the display only" },
+      { "id": 2, "text": "In an irregular area close to the vessel" },
+      { "id": 3, "text": "Only in a fixed north sector" },
+      { "id": 4, "text": "Only when a chart is overlaid" }
+    ],
+    "correctAnswerId": 2,
+    "explanation": "Sea clutter is normally most concentrated near the vessel and caused by echoes from waves and rough water."
+  }
+}

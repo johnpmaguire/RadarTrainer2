@@ -1,0 +1,28 @@
+{
+  "id": "lesson16",
+  "courseId": "marine-radar",
+  "number": 16,
+  "title": "Target Motion Analysis (TMA)",
+  "subtitle": "Estimating a Contact's Course and Speed",
+  "learningObjective": "Understand the purpose and limitations of Target Motion Analysis and the data required to estimate another vessel's motion.",
+  "contentBlocks": [
+    { "type": "text", "heading": "What TMA Does", "content": "Target Motion Analysis uses repeated observations of a contact's bearing and range to estimate its course and speed over time. It provides additional information for assessing a potentially developing close-quarters situation." },
+    { "type": "text", "heading": "Why Repeated Observations Matter", "content": "A single radar observation gives position, bearing and range but not enough information to prove the target's future motion. Multiple observations, separated by sufficient time, allow the system to distinguish changes in relative motion from changes caused by the observer's own course or speed." },
+    { "type": "knowledgePoint", "title": "Knowledge Point", "content": "TMA estimates improve with stable own-ship data, accurate heading and speed input, frequent observations and a target that maintains a steady course and speed." },
+    { "type": "text", "heading": "Limitations", "content": "TMA may produce inaccurate results when own-ship data are poor, observations are noisy, the target manoeuvres or the contact is followed for too short a time. An estimate is not a prediction of guaranteed future behaviour." },
+    { "type": "warning", "title": "TMA Is a Decision Support Tool", "content": "Use TMA as one source of information and continue to maintain visual lookout. Manoeuvre responsibility remains with the vessel, and COLREGS and good seamanship must guide action." }
+  ],
+  "knowledgeCheck": {
+    "title": "Knowledge Check",
+    "questionType": "multipleChoice",
+    "questionText": "Which factors can improve the reliability of a Target Motion Analysis estimate?",
+    "options": [
+      { "id": 1, "text": "Stable and accurate own-ship heading and speed" },
+      { "id": 2, "text": "Repeated observations over sufficient time" },
+      { "id": 3, "text": "Assuming the target will never manoeuvre" },
+      { "id": 4, "text": "A target maintaining a steady course and speed" }
+    ],
+    "correctAnswerIds": [1, 2, 4],
+    "explanation": "Good own-ship data, repeated observations and a reasonably steady target improve TMA reliability. Assuming a target will never manoeuvre is unsafe."
+  }
+}

@@ -8,7 +8,35 @@ Install the .NET 10 SDK and run `dotnet run --project RadarTrainer.csproj`. Open
 
 ## Lessons
 
-The ordered sections and their lessons are in `wwwroot\data\course.json`; the first lesson is the home page. Display numbers (such as 1-2) are derived from the section and lesson positions, so reordering changes those numbers but not lesson IDs or URLs. Lesson content is in `wwwroot\data\lessons\<id>.json`, and image paths are relative to the application base URL. To add a lesson, add its JSON and images, then add a matching ID, unique number and title to a section in the intended order. The JSON number is an internal course-wide identifier, not the displayed section-relative number. Previous and next links follow the order across sections. Lessons can be opened directly at `lessons/<id>` and are currently all accessible; knowledge-check results are not saved between visits. Lesson 2-1 is a placeholder until its content is supplied.
+The ordered sections and their lessons are in `wwwroot\data\course.json`; the first lesson is the home page. `Pages\Home.razor` renders every lesson, so lessons do not have individual page files. Previous and next links follow the order across sections. Lessons can be opened directly at `lessons/<id>` and are currently all accessible; knowledge-check results are not saved between visits.
+
+### Naming and numbering
+
+- **Lesson ID:** A stable identifier such as `lesson08`. It is used in the course map, the lesson JSON filename and the URL. Use the `lesson` prefix followed by a number padded to at least two digits.
+- **Lesson number:** A unique, positive course-wide number, such as `8`. The number in the course map must match the number in the lesson JSON; keep it stable once assigned.
+- **Display number:** Generated from the lesson's position in the course map, such as `2-2` for the second lesson in the second section. Reordering sections or lessons changes display numbers, but not IDs or URLs.
+
+For example, **Gain** is the second lesson in the Operation section:
+
+| Item | Location or value |
+| --- | --- |
+| Course map | `wwwroot\data\course.json` |
+| Lesson ID | `lesson08` |
+| Lesson number | `8` |
+| Display number | `2-2` |
+| Lesson content | `wwwroot\data\lessons\lesson08.json` |
+| Image folder, if needed | `wwwroot\images\lesson08\` |
+| Route | `/lessons/lesson08` (relative to the application base URL) |
+
+### Adding a lesson
+
+1. Choose an unused lesson number and create the corresponding zero-padded ID, for example number `17` and ID `lesson17`.
+2. Add the ID, number and title to the intended section in `wwwroot\data\course.json`. Its position determines the display number and navigation order.
+3. Create `wwwroot\data\lessons\lesson17.json`. Use the same `id` and `number` as the course map, and set `courseId` to the course map's `id`.
+4. If the lesson needs images, place them in `wwwroot\images\lesson17\` and refer to them using paths relative to `wwwroot`, such as `images/lesson17/gain-control-comparison.svg`.
+5. Follow existing lesson JSON files for content blocks and knowledge checks, then check the lesson and its navigation in the app.
+
+Use camelCase JSON property names. Existing content block types include `text`, `image`, `knowledgePoint` and `warning`; knowledge checks use `singleChoice` or `multipleChoice`. Use descriptive image filenames such as `gain-too-low.svg` or `gain-control-comparison.svg` rather than generic names such as `image1.svg`.
 
 ## Deploy to GitHub Pages
 

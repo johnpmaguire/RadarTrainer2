@@ -1,0 +1,28 @@
+{
+  "id": "lesson11",
+  "courseId": "marine-radar",
+  "number": 11,
+  "title": "Interference Rejection",
+  "subtitle": "Identifying and Reducing Other Radar Signals",
+  "learningObjective": "Recognise radar-to-radar interference and understand how interference-rejection settings can improve display clarity.",
+  "contentBlocks": [
+    { "type": "text", "heading": "Radar Interference", "content": "Nearby radars may transmit signals close to the radar receiver's operating frequency. Their signals can appear on the display as dots, spokes or fragmented arcs rather than stable echoes from a fixed target." },
+    { "type": "text", "heading": "What It Looks Like", "content": "Interference may move or change rapidly because the antenna rotation and pulse timing of another radar differ from those of the vessel. It can cover part of the display and resemble short segments of solid lines or random speckles." },
+    { "type": "knowledgePoint", "title": "Knowledge Point", "content": "An interference-rejection function filters recurring or short-duration unwanted signals. It can improve the display but should not be relied upon as a substitute for confirming real targets with visual observation or other navigational information." },
+    { "type": "text", "heading": "Using the Control", "content": "If interference appears, select a suitable rejection level and observe the effect. Higher rejection may reduce visual noise but can also remove a few genuine weak echoes. Check the display against known targets and return to a lower setting if it appears to conceal useful information." },
+    { "type": "warning", "title": "Interference Is Not a Weather Signal", "content": "Do not confuse moving interference with rain or sea clutter. Persistent patterns should be investigated using range, bearing and visual or electronic observations." }
+  ],
+  "knowledgeCheck": {
+    "title": "Knowledge Check",
+    "questionType": "singleChoice",
+    "questionText": "How might signals from another nearby radar appear on the display?",
+    "options": [
+      { "id": 1, "text": "As changing dots, spokes or fragmented arcs" },
+      { "id": 2, "text": "As a permanent solid chart outline" },
+      { "id": 3, "text": "As an automatic target trail" },
+      { "id": 4, "text": "As a local depth reading" }
+    ],
+    "correctAnswerId": 1,
+    "explanation": "External radar interference often appears as rapidly changing dots or line segments because its timing and rotation differ from the vessel's own radar."
+  }
+}

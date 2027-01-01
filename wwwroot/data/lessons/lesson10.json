@@ -1,0 +1,28 @@
+{
+  "id": "lesson10",
+  "courseId": "marine-radar",
+  "number": 10,
+  "title": "Rain Clutter",
+  "subtitle": "Separating Weather Returns from Targets",
+  "learningObjective": "Understand how rain clutter appears and how rain-clutter controls can reveal targets hidden inside or behind precipitation.",
+  "contentBlocks": [
+    { "type": "text", "heading": "Rain Returns", "content": "Rain droplets, hail and dense weather areas reflect radar energy. They may appear as a broad patch or band of returns, sometimes with irregular intensity, rather than as a discrete vessel-shaped echo." },
+    { "type": "text", "heading": "The Rain-Clutter Control", "content": "Rain-clutter reduction reduces the display of weaker returns associated with precipitation. Its purpose is to improve contrast and reveal vessels or land that may otherwise be masked. It can also remove small weather echoes that are useful for monitoring squalls." },
+    { "type": "knowledgePoint", "title": "Knowledge Point", "content": "Rain-clutter reduction cannot reveal everything behind a dense storm. Heavy precipitation can attenuate the radar beam and obscure targets beyond the rain cell." },
+    { "type": "text", "heading": "Use It Selectively", "content": "Start with rain-clutter control at zero or a low setting. Increase it gradually while checking for vessel targets and changes in weather patterns. Reduce the setting again if the display becomes too empty or small vessel echoes disappear." },
+    { "type": "warning", "title": "Weather Awareness", "content": "A clean radar display is not necessarily a complete picture. Rain echoes provide useful weather information and should not be removed simply because they are visually distracting." }
+  ],
+  "knowledgeCheck": {
+    "title": "Knowledge Check",
+    "questionType": "singleChoice",
+    "questionText": "What is the main limitation of rain-clutter reduction?",
+    "options": [
+      { "id": 1, "text": "It cannot reveal targets hidden behind dense precipitation" },
+      { "id": 2, "text": "It disables the radar antenna" },
+      { "id": 3, "text": "It changes the vessel's heading" },
+      { "id": 4, "text": "It converts all echoes into AIS targets" }
+    ],
+    "correctAnswerId": 1,
+    "explanation": "Heavy rain may absorb or scatter radar energy, so clutter reduction cannot guarantee visibility behind a dense storm."
+  }
+}

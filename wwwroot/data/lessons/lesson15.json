@@ -1,0 +1,28 @@
+{
+  "id": "lesson15",
+  "courseId": "marine-radar",
+  "number": 15,
+  "title": "Target Trails",
+  "subtitle": "Viewing Relative and True Target Motion",
+  "learningObjective": "Understand how target trails indicate recent movement and how trail mode affects collision-risk assessment.",
+  "contentBlocks": [
+    { "type": "text", "heading": "What Are Target Trails?", "content": "Target trails, or past-position markers, show where targets have appeared during a recent period. A trail can reveal a target's direction of motion even before a radar track or Automatic Radar Plotting Aid is used." },
+    { "type": "text", "heading": "Relative Trails", "content": "In relative mode, a trail represents movement relative to the vessel or the radar display reference. It can show whether a target is converging, diverging or crossing, but it is influenced by the movement of both vessels." },
+    { "type": "text", "heading": "True Trails", "content": "When true-motion information is available, trails may show movement over the ground. This can provide a more complete picture of a target's actual movement, but the radar must receive accurate heading and speed data and the display settings must be understood." },
+    { "type": "knowledgePoint", "title": "Knowledge Point", "content": "A trail is based on past observations. It is useful for confirming movement, but it does not guarantee that a target will continue at the same course or speed." },
+    { "type": "warning", "title": "Avoid Interpretation Errors", "content": "Check whether the target-trail mode is relative or true and consider heading, speed and bearing changes. Use trails together with bearing assessment, AIS and visual observation, not as a stand-alone collision-risk calculation." }
+  ],
+  "knowledgeCheck": {
+    "title": "Knowledge Check",
+    "questionType": "singleChoice",
+    "questionText": "Why must target trails be interpreted carefully?",
+    "options": [
+      { "id": 1, "text": "They only show past movement and do not guarantee future course or speed" },
+      { "id": 2, "text": "They always show exact GPS positions" },
+      { "id": 3, "text": "They turn every echo into a vessel" },
+      { "id": 4, "text": "They disable range rings" }
+    ],
+    "correctAnswerId": 1,
+    "explanation": "Target trails display historical movement. Other vessels can alter course and speed, so trails must be combined with ongoing observation."
+  }
+}

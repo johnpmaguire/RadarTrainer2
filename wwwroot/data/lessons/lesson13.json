@@ -1,0 +1,28 @@
+{
+  "id": "lesson13",
+  "courseId": "marine-radar",
+  "number": 13,
+  "title": "Range Rings",
+  "subtitle": "Using Circular Range References",
+  "learningObjective": "Understand how range rings support visual estimation of distance and recognition of target position.",
+  "contentBlocks": [
+    { "type": "text", "heading": "Range Rings", "content": "Range rings are circles drawn on the radar display at known increments from the vessel position. They provide a visual reference for estimating the distance from the vessel to a target or to a charted feature." },
+    { "type": "text", "heading": "Reading the Rings", "content": "The range indicated by each ring depends on the selected range scale and the ring spacing configured for that scale. If two rings represent 1 nautical mile apart, a target halfway between them is approximately 0.5 nautical miles from the vessel position." },
+    { "type": "knowledgePoint", "title": "Knowledge Point", "content": "Range rings are a reference only. Bearings and range estimates should be interpreted with the selected display mode, heading reference and available chart data." },
+    { "type": "text", "heading": "Practical Use", "content": "Range rings can help estimate when a target is approaching a selected distance, monitor a vessel in a restricted channel, or judge whether a navigation mark is clear of a hazard. The variable-range marker, if fitted, can provide finer range measurement than fixed rings." },
+    { "type": "warning", "title": "Check the Scale", "content": "Always confirm the range scale and ring spacing shown by the equipment. Do not assume that ring spacing has the same meaning on every scale or radar model." }
+  ],
+  "knowledgeCheck": {
+    "title": "Knowledge Check",
+    "questionType": "singleChoice",
+    "questionText": "What is the main purpose of range rings?",
+    "options": [
+      { "id": 1, "text": "To provide a visual reference for estimating distance" },
+      { "id": 2, "text": "To show the vessel's true wind direction" },
+      { "id": 3, "text": "To transmit radar signals farther" },
+      { "id": 4, "text": "To replace target trails" }
+    ],
+    "correctAnswerId": 1,
+    "explanation": "Range rings mark known distance increments from the vessel and help the operator estimate target range."
+  }
+}

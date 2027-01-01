@@ -1,0 +1,28 @@
+{
+  "id": "lesson14",
+  "courseId": "marine-radar",
+  "number": 14,
+  "title": "Heading Line",
+  "subtitle": "Using the Vessel's Predicted Direction",
+  "learningObjective": "Understand how heading lines support course monitoring and recognise the importance of accurate heading information.",
+  "contentBlocks": [
+    { "type": "text", "heading": "The Heading Line", "content": "A heading line is a reference line extending forward from the vessel position on a heading-stabilised radar display. It helps the operator relate the radar picture to the vessel's current heading." },
+    { "type": "text", "heading": "Course and Bearing Reference", "content": "The line can be used to assess whether a fixed target or channel feature lies on or near the vessel's intended track. If the display is heading-up, the heading line normally points toward the top of the screen; if north-up or course-up is selected, its meaning is interpreted in relation to that selected mode." },
+    { "type": "knowledgePoint", "title": "Knowledge Point", "content": "A heading line does not predict the vessel's future position. It assumes that the vessel continues on its present heading and does not account for drift, wind or course corrections." },
+    { "type": "text", "heading": "Accurate Heading Source", "content": "The usefulness of the heading line depends on accurate and stable heading data. If heading input is unreliable or inaccurate, the display reference may be misleading and should not be used alone for navigation." },
+    { "type": "warning", "title": "Monitor the Vessel's Motion", "content": "Wind, tide and steering errors can move the vessel away from its heading line. Compare radar references with visual bearings, chart data and the vessel's course-over-ground information." }
+  ],
+  "knowledgeCheck": {
+    "title": "Knowledge Check",
+    "questionType": "singleChoice",
+    "questionText": "What does a heading line NOT do?",
+    "options": [
+      { "id": 1, "text": "Provide a reference direction ahead of the vessel" },
+      { "id": 2, "text": "Predict the vessel's exact future position" },
+      { "id": 3, "text": "Help compare targets with the current heading" },
+      { "id": 4, "text": "Depend on accurate heading input" }
+    ],
+    "correctAnswerId": 2,
+    "explanation": "A heading line shows the current heading direction; it cannot predict the vessel's actual track through wind, tide or steering changes."
+  }
+}

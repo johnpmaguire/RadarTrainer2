@@ -3,12 +3,46 @@
   "courseId": "marine-radar",
   "number": 7,
   "title": "TX/STBY",
-  "subtitle": "",
-  "learningObjective": "",
+  "subtitle": "Understanding Radar Operating Modes",
+  "learningObjective": "Understand the purpose of Standby and Transmit modes and when to use each mode during normal operation.",
   "contentBlocks": [
     {
       "type": "text",
-      "content": "Lesson content is coming soon."
+      "heading": "Standby Mode",
+      "content": "Standby mode keeps the radar equipment powered and ready but prevents the scanner from transmitting. It is useful for short pauses while continuing to observe the display or before entering an operational period."
+    },
+    {
+      "type": "knowledgePoint",
+      "title": "Knowledge Point",
+      "content": "Standby means the radar is ready but not transmitting. It does not provide live radar echoes or continuously updated target information."
+    },
+    {
+      "type": "text",
+      "heading": "Transmit Mode",
+      "content": "Transmit mode starts the scanner transmission and the acquisition of new echoes. In this mode, the display can show moving targets, land, weather and other returns. The radar operator should check that operation is safe and in accordance with vessel procedures before selecting Transmit."
+    },
+    {
+      "type": "text",
+      "heading": "Using TX/STBY at the Helm",
+      "content": "Use Standby when the radar is temporarily not required or when personnel must work near the scanner. Use Transmit when the radar is required for navigation or collision avoidance. Always allow time for the display to stabilise after restarting transmission."
+    },
+    {
+      "type": "warning",
+      "title": "Safety Reminder",
+      "content": "Never assume that the scanner is safe because the display is visible. Confirm that the control mode and the scanner's actual transmit state are appropriate before working near it."
     }
-  ]
+  ],
+  "knowledgeCheck": {
+    "title": "Knowledge Check",
+    "questionType": "singleChoice",
+    "questionText": "Which mode should normally be selected to obtain live radar target information?",
+    "options": [
+      { "id": 1, "text": "Standby" },
+      { "id": 2, "text": "Transmit" },
+      { "id": 3, "text": "Power off" },
+      { "id": 4, "text": "Navigation chart mode" }
+    ],
+    "correctAnswerId": 2,
+    "explanation": "Transmit mode activates the scanner and allows the radar to send pulses and process returning echoes."
+  }
 }
