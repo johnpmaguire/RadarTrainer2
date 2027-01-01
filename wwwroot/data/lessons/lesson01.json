@@ -33,7 +33,7 @@
       "content": "Radar can be used to monitor nearby vessels, identify approaching weather, assist navigation in poor visibility, confirm the position of land features and increase situational awareness during coastal and offshore passages."
     }
   ],
-  "knowledgeCheck": {
+  "knowledgeChecks": [{
     "title": "Knowledge Check",
     "questionType": "singleChoice",
     "questionText": "Which of the following is the primary benefit of marine radar?",
@@ -57,5 +57,5 @@
     ],
     "correctAnswerId": 2,
     "explanation": "Radar helps the crew detect and monitor targets when visibility is poor or during the hours of darkness. It is an aid to navigation and does not replace good seamanship."
-  }
+  }]
 }

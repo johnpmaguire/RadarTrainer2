@@ -71,7 +71,7 @@
       "content": "Even when correctly adjusted, no radar can guarantee detection of every object. Good lookout procedures must always be maintained."
     }
   ],
-  "knowledgeCheck": {
+  "knowledgeChecks": [{
     "title": "Knowledge Check",
     "questionType": "singleChoice",
     "questionText": "Which of the following would typically produce the strongest radar echo?",
@@ -83,5 +83,5 @@
     ],
     "correctAnswerId": 3,
     "explanation": "Large metal vessels generally reflect radar energy very effectively and are normally displayed as strong radar targets."
-  }
+  }]
 }

@@ -417,6 +417,33 @@ body {
     white-space: nowrap;
 }
 
+.quiz-question-progress {
+    appearance: none;
+    border: 0;
+    border-radius: 999px;
+    display: block;
+    height: 0.55rem;
+    margin-top: 1rem;
+    overflow: hidden;
+    width: 100%;
+}
+
+.quiz-question-progress::-webkit-progress-bar {
+    background-color: var(--loading-track);
+    border-radius: 999px;
+}
+
+.quiz-question-progress::-webkit-progress-value {
+    background-color: var(--accent-colour);
+    border-radius: 999px;
+    transition: width 160ms ease;
+}
+
+.quiz-question-progress::-moz-progress-bar {
+    background-color: var(--accent-colour);
+    border-radius: 999px;
+}
+
 .quiz-question {
     font-size: 1.1rem;
     font-weight: 600;

@@ -44,7 +44,7 @@
       "content": "Not all objects are detected equally well. Sea state, rain, target size and target construction can all affect how clearly a target appears on the display."
     }
   ],
-  "knowledgeCheck": {
+  "knowledgeChecks": [{
     "title": "Knowledge Check",
     "questionType": "singleChoice",
     "questionText": "How does marine radar determine the distance to a target?",
@@ -56,5 +56,5 @@
     ],
     "correctAnswerId": 3,
     "explanation": "Radar calculates range by measuring the time taken for the transmitted radio pulse to travel to a target and return as an echo."
-  }
+  }]
 }

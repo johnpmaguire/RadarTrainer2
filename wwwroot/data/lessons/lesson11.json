@@ -12,7 +12,7 @@
     { "type": "text", "heading": "Using the Control", "content": "If interference appears, select a suitable rejection level and observe the effect. Higher rejection may reduce visual noise but can also remove a few genuine weak echoes. Check the display against known targets and return to a lower setting if it appears to conceal useful information." },
     { "type": "warning", "title": "Interference Is Not a Weather Signal", "content": "Do not confuse moving interference with rain or sea clutter. Persistent patterns should be investigated using range, bearing and visual or electronic observations." }
   ],
-  "knowledgeCheck": {
+  "knowledgeChecks": [{
     "title": "Knowledge Check",
     "questionType": "singleChoice",
     "questionText": "How might signals from another nearby radar appear on the display?",
@@ -24,5 +24,5 @@
     ],
     "correctAnswerId": 1,
     "explanation": "External radar interference often appears as rapidly changing dots or line segments because its timing and rotation differ from the vessel's own radar."
-  }
+  }]
 }

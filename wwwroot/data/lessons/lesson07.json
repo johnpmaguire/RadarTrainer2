@@ -32,7 +32,7 @@
       "content": "Never assume that the scanner is safe because the display is visible. Confirm that the control mode and the scanner's actual transmit state are appropriate before working near it."
     }
   ],
-  "knowledgeCheck": {
+  "knowledgeChecks": [{
     "title": "Knowledge Check",
     "questionType": "singleChoice",
     "questionText": "Which mode should normally be selected to obtain live radar target information?",
@@ -44,5 +44,5 @@
     ],
     "correctAnswerId": 2,
     "explanation": "Transmit mode activates the scanner and allows the radar to send pulses and process returning echoes."
-  }
+  }]
 }

@@ -12,7 +12,7 @@
     { "type": "text", "heading": "Long-Range Use", "content": "Use a long range scale to maintain awareness of distant vessels, coastlines and developing weather. The display should be checked against nearby short-range targets, visual bearings and other navigation information as conditions require." },
     { "type": "warning", "title": "Maintain Switching Discipline", "content": "A radar operator should regularly move between an appropriate long-range overview and a short-range working scale. Avoid relying on one range alone for both collision avoidance and navigation awareness." }
   ],
-  "knowledgeCheck": {
+  "knowledgeChecks": [{
     "title": "Knowledge Check",
     "questionType": "singleChoice",
     "questionText": "What is the main benefit of switching to a short range scale in close quarters?",
@@ -24,5 +24,5 @@
     ],
     "correctAnswerId": 1,
     "explanation": "A short range scale enlarges the close-range area of the display, making nearby targets and their relative movements easier to assess."
-  }
+  }]
 }

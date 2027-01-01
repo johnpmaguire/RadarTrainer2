@@ -6,7 +6,7 @@
   "subtitle": "Controlling Receiver Sensitivity",
   "learningObjective": "Understand how gain affects the radar display and why excessive or insufficient gain can hide important information.",
   "contentBlocks": [
-    { "type": "text", "heading": "What Gain Controls", "content": "Gain controls the sensitivity of the radar receiver. It determines how weak an echo must be before it is displayed. A higher gain setting makes weak echoes more visible, while a lower setting reduces the number of weak returns shown." },
+    { "type": "text", "heading": "What Gain Controls", "content": "Gain controls the sensitivity of the radar receiver. It determines how strong an echo must be before it is displayed. A higher gain setting makes weak echoes more visible, while a lower setting reduces the number of weak returns shown." },
     { "type": "text", "heading": "Adjusting Gain", "content": "Gain is normally adjusted to provide a reasonably clear display with an even background. There may be a choice of automatic and manual gain modes. Automatic mode can provide a useful starting point, but the operator should still assess whether weather and sea conditions require manual adjustment." },
     { "type": "knowledgePoint", "title": "Knowledge Point", "content": "Too much gain can create a bright, noisy display that hides important echoes in general background clutter. Too little gain can remove weak but significant targets." },
     { "type": "text", "heading": "Gain and Target Detection", "content": "A weak target may become visible when gain is increased slightly. However, increasing gain cannot restore information that was never strong enough to reach the scanner or that is hidden by another object. Gain should be used together with clutter controls and a suitable range scale." },
@@ -18,9 +18,9 @@
     { "type": "image", "imagePath": "images/lesson08/Gain_3_Low.png", "altText": "Radar display at low gain.", "caption": "Example of a low gain setting." },
     { "type": "text", "heading": "Automatic Gain", "content": "Automatic gain lets the radar adjust receiver sensitivity. It can be a useful starting point, but continue to assess the picture and adjust manually when appropriate for the equipment and conditions." },
     { "type": "image", "imagePath": "images/lesson08/Gain_1_Auto.png", "altText": "Radar display with automatic gain.", "caption": "Example of an automatic gain setting." },
-    { "type": "warning", "title": "Avoid a Single Setting", "content": "Radar conditions change as range, weather and sea state change. Re-check gain regularly and adjust it deliberately rather than leaving it at an extreme setting." }
+    { "type": "warning", "title": "Avoid a Single Setting", "content": "Radar conditions change as range, weather and sea state change. Re-check gain regularly and adjust it deliberately rather than leaving it at an extreme setting or always on auto." }
   ],
-  "knowledgeCheck": {
+  "knowledgeChecks": [{
     "title": "Knowledge Check",
     "questionType": "singleChoice",
     "questionText": "What is the most likely result of setting gain too high?",
@@ -32,5 +32,17 @@
     ],
     "correctAnswerId": 2,
     "explanation": "Excessive gain allows many weak, unwanted echoes to become visible and can reduce target contrast."
-  }
+  }, {
+    "title": "Knowledge Check",
+    "questionType": "multipleChoice",
+    "questionText": "Which are good practices when adjusting gain? Select all that apply.",
+    "options": [
+      { "id": 1, "text": "Adjust gain gradually while checking for targets" },
+      { "id": 2, "text": "Always leave gain at its maximum setting" },
+      { "id": 3, "text": "Re-check gain when range, weather or sea state changes" },
+      { "id": 4, "text": "Assume automatic gain is always correct" }
+    ],
+    "correctAnswerIds": [1, 3],
+    "explanation": "Gradual adjustment helps preserve useful echoes, and changing conditions may require gain to be checked again."
+  }]
 }

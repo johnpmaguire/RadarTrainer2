@@ -36,7 +36,7 @@ For example, **Gain** is the second lesson in the Operation section:
 4. If the lesson needs images, place them in `wwwroot\images\lesson17\` and refer to them using paths relative to `wwwroot`, such as `images/lesson17/gain-control-comparison.svg`.
 5. Follow existing lesson JSON files for content blocks and knowledge checks, then check the lesson and its navigation in the app.
 
-Use camelCase JSON property names. Existing content block types include `text`, `image`, `knowledgePoint` and `warning`; knowledge checks use `singleChoice` or `multipleChoice`. Use descriptive image filenames such as `gain-too-low.svg` or `gain-control-comparison.svg` rather than generic names such as `image1.svg`.
+Use camelCase JSON property names. Store questions in a `knowledgeChecks` array, even when the lesson has only one question. Use `singleChoice` with `correctAnswerId` for one correct option, or `multipleChoice` with `correctAnswerIds` for multiple correct options. Multiple-choice answers are marked correct only when the selected options exactly match the configured correct IDs. Existing content block types include `text`, `image`, `knowledgePoint` and `warning`. Use descriptive image filenames such as `gain-too-low.svg` or `gain-control-comparison.svg` rather than generic names such as `image1.svg`.
 
 ## Deploy to GitHub Pages
 

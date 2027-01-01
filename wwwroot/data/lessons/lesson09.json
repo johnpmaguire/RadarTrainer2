@@ -12,7 +12,7 @@
     { "type": "text", "heading": "Adjusting Sea Clutter", "content": "Start with a low or moderate setting and look for weak targets among the clutter. Increase the control gradually until wave returns are reduced without obvious loss of significant targets. Re-check as the vessel heading and sea state change." },
     { "type": "warning", "title": "Do Not Tune Blindly", "content": "There is no universally correct sea-clutter setting. It must be balanced against gain, range scale and the need to retain low-level echoes." }
   ],
-  "knowledgeCheck": {
+  "knowledgeChecks": [{
     "title": "Knowledge Check",
     "questionType": "singleChoice",
     "questionText": "Where is sea clutter usually most prominent?",
@@ -24,5 +24,5 @@
     ],
     "correctAnswerId": 2,
     "explanation": "Sea clutter is normally most concentrated near the vessel and caused by echoes from waves and rough water."
-  }
+  }]
 }

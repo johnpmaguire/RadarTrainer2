@@ -65,7 +65,7 @@
       "content": "Before climbing the mast or carrying out maintenance near the scanner, ensure the radar is in Standby mode or switched off, following the equipment instructions and vessel procedures."
     }
   ],
-  "knowledgeCheck": {
+  "knowledgeChecks": [{
     "title": "Knowledge Check",
     "questionType": "singleChoice",
     "questionText": "What should be done before climbing the mast near a radar scanner?",
@@ -77,5 +77,5 @@
     ],
     "correctAnswerId": 3,
     "explanation": "The radar should not be transmitting while personnel are working close to the scanner. Use Standby mode or switch it off in accordance with vessel procedures and the manufacturer's instructions."
-  }
+  }]
 }

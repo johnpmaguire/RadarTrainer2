@@ -65,7 +65,7 @@
       "content": "Radar is an aid to navigation. It must never replace a proper lookout, safe speed, good navigation practice or compliance with the International Regulations for Preventing Collisions at Sea (COLREGS)."
     }
   ],
-  "knowledgeCheck": {
+  "knowledgeChecks": [{
     "title": "Knowledge Check",
     "questionType": "singleChoice",
     "questionText": "Which of the following objects is most likely to produce a weak radar echo?",
@@ -77,5 +77,5 @@
     ],
     "correctAnswerId": 3,
     "explanation": "Small buoys often produce weaker radar echoes than large metal vessels, harbour structures or cliffs."
-  }
+  }]
 }

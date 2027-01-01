@@ -12,7 +12,7 @@
     { "type": "text", "heading": "Practical Use", "content": "Range rings can help estimate when a target is approaching a selected distance, monitor a vessel in a restricted channel, or judge whether a navigation mark is clear of a hazard. The variable-range marker, if fitted, can provide finer range measurement than fixed rings." },
     { "type": "warning", "title": "Check the Scale", "content": "Always confirm the range scale and ring spacing shown by the equipment. Do not assume that ring spacing has the same meaning on every scale or radar model." }
   ],
-  "knowledgeCheck": {
+  "knowledgeChecks": [{
     "title": "Knowledge Check",
     "questionType": "singleChoice",
     "questionText": "What is the main purpose of range rings?",
@@ -24,5 +24,5 @@
     ],
     "correctAnswerId": 1,
     "explanation": "Range rings mark known distance increments from the vessel and help the operator estimate target range."
-  }
+  }]
 }

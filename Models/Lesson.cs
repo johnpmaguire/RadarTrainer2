@@ -9,7 +9,6 @@ public sealed class Lesson
     public string Subtitle { get; set; } = string.Empty;
     public string LearningObjective { get; set; } = string.Empty;
     public List<LessonContentBlock> ContentBlocks { get; set; } = [];
-    public KnowledgeCheck? KnowledgeCheck { get; set; }
     public List<KnowledgeCheck> KnowledgeChecks { get; set; } = [];
 }
 

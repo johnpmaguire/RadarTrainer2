@@ -12,7 +12,7 @@
     { "type": "knowledgePoint", "title": "Knowledge Point", "content": "A trail is based on past observations. It is useful for confirming movement, but it does not guarantee that a target will continue at the same course or speed." },
     { "type": "warning", "title": "Avoid Interpretation Errors", "content": "Check whether the target-trail mode is relative or true and consider heading, speed and bearing changes. Use trails together with bearing assessment, AIS and visual observation, not as a stand-alone collision-risk calculation." }
   ],
-  "knowledgeCheck": {
+  "knowledgeChecks": [{
     "title": "Knowledge Check",
     "questionType": "singleChoice",
     "questionText": "Why must target trails be interpreted carefully?",
@@ -24,5 +24,5 @@
     ],
     "correctAnswerId": 1,
     "explanation": "Target trails display historical movement. Other vessels can alter course and speed, so trails must be combined with ongoing observation."
-  }
+  }]
 }

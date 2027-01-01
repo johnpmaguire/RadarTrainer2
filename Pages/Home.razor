@@ -123,7 +123,8 @@ else if (lesson is not null && course is not null)
                     <div class="quiz-complete" role="status">
                         <p class="lesson-kicker">Lesson complete</p>
                         <h2 id="knowledge-check-heading">Knowledge check complete</h2>
-                        <p>You answered @score of @knowledgeChecks.Count question(s) correctly.</p>
+                        <progress class="quiz-question-progress" value="@knowledgeChecks.Count" max="@knowledgeChecks.Count" aria-label="Quiz progress"></progress>
+                        <p>You answered @score of @knowledgeChecks.Count questions correctly.</p>
                     </div>
                 }
                 else
@@ -134,8 +135,9 @@ else if (lesson is not null && course is not null)
                             <p class="lesson-kicker">Question @(currentQuestionIndex + 1) of @knowledgeChecks.Count</p>
                             <h2 id="knowledge-check-heading">@question.Title</h2>
                         </div>
-                        <span class="quiz-progress">@score correct</span>
+                        <span class="quiz-progress">@score correct so far</span>
                     </div>
+                    <progress class="quiz-question-progress" value="@(currentQuestionIndex + 1)" max="@knowledgeChecks.Count" aria-label="Quiz progress"></progress>
                     <p class="quiz-question">@question.QuestionText</p>
 
                     @if (IsSingleChoice(question) || IsMultipleChoice(question))
@@ -264,9 +266,7 @@ else if (lesson is not null && course is not null)
             courseLessons = loadedLessons;
             lessonIndex = index;
             lesson = loadedLesson;
-            knowledgeChecks = loadedLesson.KnowledgeChecks.Count > 0
-                ? loadedLesson.KnowledgeChecks
-                : loadedLesson.KnowledgeCheck is not null ? [loadedLesson.KnowledgeCheck] : [];
+            knowledgeChecks = loadedLesson.KnowledgeChecks;
         }
         catch (HttpRequestException exception)
         {

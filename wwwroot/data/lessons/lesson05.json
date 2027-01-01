@@ -65,7 +65,7 @@
       "content": "The radar horizon is a theoretical limit. Heavy rain, sea clutter, weak targets and poor tuning may reduce the actual distance at which a target can be detected."
     }
   ],
-  "knowledgeCheck": {
+  "knowledgeChecks": [{
     "title": "Knowledge Check",
     "questionType": "singleChoice",
     "questionText": "What is the main reason a large ferry may appear on radar before a small buoy?",
@@ -77,5 +77,5 @@
     ],
     "correctAnswerId": 2,
     "explanation": "Large targets that extend higher above sea level and provide strong radar reflections are generally detected at greater distances than small, low-profile targets."
-  }
+  }]
 }
