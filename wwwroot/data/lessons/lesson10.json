@@ -10,6 +10,10 @@
     { "type": "text", "heading": "The Rain-Clutter Control", "content": "Rain-clutter reduction reduces the display of weaker returns associated with precipitation. Its purpose is to improve contrast and reveal vessels or land that may otherwise be masked. It can also remove small weather echoes that are useful for monitoring squalls." },
     { "type": "knowledgePoint", "title": "Knowledge Point", "content": "Rain-clutter reduction cannot reveal everything behind a dense storm. Heavy precipitation can attenuate the radar beam and obscure targets beyond the rain cell." },
     { "type": "text", "heading": "Use It Selectively", "content": "Start with rain-clutter control at zero or a low setting. Increase it gradually while checking for vessel targets and changes in weather patterns. Reduce the setting again if the display becomes too empty or small vessel echoes disappear." },
+    { "type": "text", "heading": "Radar Picture Without Rain", "content": "Use this example as a reference when considering how a rain squall can change the radar picture. Continue to look for vessel and land echoes as well as weather returns." },
+    { "type": "image", "imagePath": "images/lesson10/RainClutter_1_norain.png", "altText": "Radar picture without rain.", "caption": "Example radar picture without rain." },
+    { "type": "text", "heading": "Radar Picture With a Rain Squall", "content": "A rain squall can produce a broad area of returns and may make targets harder to distinguish. Compare this example with the picture without rain and use rain-clutter reduction carefully so that useful information is not lost." },
+    { "type": "image", "imagePath": "images/lesson10/RainClutter_2_rainsquall.png", "altText": "Radar picture with a rain squall.", "caption": "Example radar picture with a rain squall." },
     { "type": "warning", "title": "Weather Awareness", "content": "A clean radar display is not necessarily a complete picture. Rain echoes provide useful weather information and should not be removed simply because they are visually distracting." }
   ],
   "knowledgeChecks": [{

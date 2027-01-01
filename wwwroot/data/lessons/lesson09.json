@@ -10,6 +10,10 @@
     { "type": "text", "heading": "Why It Changes", "content": "Sea clutter varies with wind, sea state, swell, range scale and the radar's direction relative to waves. Strong sea clutter can mask small targets, especially those close to the vessel or on the crest of nearby waves." },
     { "type": "knowledgePoint", "title": "Knowledge Point", "content": "A sea-clutter control should be increased only enough to reveal targets through unwanted wave returns. Excessive reduction can remove useful weak echoes and should be avoided." },
     { "type": "text", "heading": "Adjusting Sea Clutter", "content": "Start with a low or moderate setting and look for weak targets among the clutter. Increase the control gradually until wave returns are reduced without obvious loss of significant targets. Re-check as the vessel heading and sea state change." },
+    { "type": "text", "heading": "Sea Clutter Example", "content": "This picture has a clean display with minimal sea clutter close to the vessel." },
+    { "type": "image", "imagePath": "images/lesson09/SeaClutter_1.png", "altText": "Sea clutter example.", "caption": "Example of sea clutter on radar." },
+    { "type": "text", "heading": "Cluttered Radar Picture", "content": "A cluttered picture can make weak targets difficult to distinguish from wave returns. Adjust the sea-clutter control carefully, checking that useful echoes remain visible." },
+    { "type": "image", "imagePath": "images/lesson09/SeaClutter_2_cluttered.png", "altText": "Example of a cluttered radar picture.", "caption": "Example of a cluttered radar picture." },
     { "type": "warning", "title": "Do Not Tune Blindly", "content": "There is no universally correct sea-clutter setting. It must be balanced against gain, range scale and the need to retain low-level echoes." }
   ],
   "knowledgeChecks": [{
