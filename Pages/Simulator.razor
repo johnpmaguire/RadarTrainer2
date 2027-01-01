@@ -1,0 +1,112 @@
+@page "/simulator"
+@implements IDisposable
+@inject LessonService LessonService
+@inject ScenarioService ScenarioService
+@inject RadarSimulationEngine Engine
+
+<PageTitle>Simulator | TurnToStarboard Radar Trainer</PageTitle>
+
+@if (!string.IsNullOrWhiteSpace(loadError))
+{
+    <section class="lesson-load-error" role="alert">
+        <h1>Simulator unavailable</h1>
+        <p>@loadError</p>
+        <a href="">Return to the first lesson</a>
+    </section>
+}
+else if (course is null || scenario is null || picture is null)
+{
+    <p class="lesson-status" role="status">Loading simulator…</p>
+}
+else
+{
+    <div class="lesson-layout">
+        <CourseSidebar Course="course" />
+        <article class="simulator-page">
+            <header class="simulator-heading">
+                <h1>@scenario.Title</h1>
+                <p>@scenario.Description</p>
+            </header>
+            <div class="plotter">
+                <RadarDisplay Picture="picture" Chart="scenario.Chart" />
+                <VesselDataPanel Picture="picture" SpeedKnots="scenario.SpeedKnots" ElapsedSeconds="state.ElapsedSeconds" />
+                <PlaybackControls State="state" Arrived="picture.Arrived" OnChanged="Refresh" OnRestart="Restart" />
+                <RadarControls State="state" OnChanged="Refresh" />
+            </div>
+        </article>
+    </div>
+}
+
+@code {
+    private readonly CancellationTokenSource disposal = new();
+    private CourseMap? course;
+    private RadarScenario? scenario;
+    private RadarPicture? picture;
+    private SimulatorState state = new();
+    private string? loadError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            course = await LessonService.GetCourseAsync(disposal.Token);
+            scenario = await ScenarioService.GetScenarioAsync("beaker-bay", disposal.Token);
+            Refresh();
+            _ = RunClockAsync();
+        }
+        catch (HttpRequestException exception)
+        {
+            loadError = $"The simulator could not be downloaded. {exception.Message}";
+        }
+        catch (System.Text.Json.JsonException exception)
+        {
+            loadError = $"The scenario data could not be read. {exception.Message}";
+        }
+        catch (InvalidDataException exception)
+        {
+            loadError = exception.Message;
+        }
+        catch (OperationCanceledException) when (disposal.IsCancellationRequested)
+        {
+        }
+    }
+
+    private async Task RunClockAsync()
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(150));
+        var previous = System.Diagnostics.Stopwatch.GetTimestamp();
+        try
+        {
+            while (await timer.WaitForNextTickAsync(disposal.Token))
+            {
+                var now = System.Diagnostics.Stopwatch.GetTimestamp();
+                // Capped so a backgrounded tab does not jump the vessel forward.
+                var seconds = Math.Min(0.5, System.Diagnostics.Stopwatch.GetElapsedTime(previous, now).TotalSeconds);
+                previous = now;
+                if (state.IsRunning)
+                {
+                    Engine.Advance(scenario!, state, seconds);
+                    Refresh();
+                    StateHasChanged();
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    private void Refresh() => picture = Engine.BuildPicture(scenario!, state);
+
+    private void Restart()
+    {
+        state = new SimulatorState();
+        Refresh();
+    }
+
+    public void Dispose()
+    {
+        disposal.Cancel();
+        disposal.Dispose();
+    }
+}

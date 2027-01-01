@@ -67,6 +67,8 @@
     },
     {
       "title": "Simulator",
+      "url": "simulator",
+      "linkTitle": "Harbour approach",
       "lessons": []
     }
   ]

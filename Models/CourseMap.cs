@@ -25,6 +25,9 @@ public sealed class CourseSection
 {
     public string Title { get; set; } = string.Empty;
     public List<CourseLesson> Lessons { get; set; } = [];
+    // Used by a section that links to a page instead of listing lessons.
+    public string? Url { get; set; }
+    public string? LinkTitle { get; set; }
 }
 
 public sealed class CourseLesson

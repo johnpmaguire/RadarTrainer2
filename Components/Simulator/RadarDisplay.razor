@@ -1,0 +1,59 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div class="radar-screen">
+    <canvas @ref="canvas" role="img" aria-label="@Description"></canvas>
+    @if (!Picture.Transmitting)
+    {
+        <p class="radar-banner" role="status">STANDBY<span>Not transmitting</span></p>
+    }
+    else if (Picture.Arrived)
+    {
+        <p class="radar-banner radar-banner-arrived" role="status">Approach complete</p>
+    }
+    <p class="radar-scale">Range @Picture.RangeNm NM · Rings @Picture.RingSpacingNm.ToString("0.###") NM · North up</p>
+    <p class="radar-disclaimer">Training simulation: not for navigation</p>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public RadarPicture Picture { get; set; } = default!;
+    [Parameter, EditorRequired] public ScenarioChart Chart { get; set; } = default!;
+
+    private ElementReference canvas;
+    private IJSObjectReference? module;
+    private IJSObjectReference? radar;
+    private bool isDisposed;
+
+    private string Description =>
+        $"Radar overlay on a training chart, north up, range {Picture.RangeNm} nautical miles, vessel heading {Picture.Heading:000} degrees.";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/radarRenderer.js");
+            if (isDisposed) return;
+            radar = await module.InvokeAsync<IJSObjectReference>("createRadar", canvas, Chart.Image, Chart.WidthNm, Chart.HeightNm);
+        }
+
+        if (radar is not null && !isDisposed)
+        {
+            await radar.InvokeVoidAsync("update", Picture);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        isDisposed = true;
+        if (radar is not null)
+        {
+            await radar.InvokeVoidAsync("dispose");
+            await radar.DisposeAsync();
+        }
+
+        if (module is not null)
+        {
+            await module.DisposeAsync();
+        }
+    }
+}

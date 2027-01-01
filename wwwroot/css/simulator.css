@@ -1,0 +1,249 @@
+.simulator-page {
+    min-width: 0;
+}
+
+.simulator-heading h1 {
+    margin: 0 0 0.35rem;
+}
+
+.simulator-heading p {
+    color: var(--muted-text);
+    line-height: 1.6;
+    margin: 0 0 1rem;
+    max-width: 52rem;
+}
+
+/* The instrument stays dark in both themes, like a real chartplotter bezel. */
+.plotter {
+    background: linear-gradient(160deg, #2a3038, #0b0e12);
+    border: 1px solid #454d57;
+    border-radius: 1rem;
+    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 30%);
+    color: #eef3f7;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-areas:
+        "screen data"
+        "playback playback"
+        "controls controls";
+    grid-template-columns: minmax(0, 1fr) 9.5rem;
+    max-width: 72rem;
+    padding: clamp(0.6rem, 2vw, 1.25rem);
+}
+
+.radar-screen {
+    border-radius: 0.35rem;
+    grid-area: screen;
+    height: clamp(22rem, 68vh, 44rem);
+    overflow: hidden;
+    position: relative;
+}
+
+.radar-screen canvas {
+    display: block;
+    height: 100%;
+    width: 100%;
+}
+
+.radar-screen p {
+    margin: 0;
+    pointer-events: none;
+    position: absolute;
+}
+
+.radar-screen .radar-banner {
+    background: rgb(0 0 0 / 75%);
+    border-radius: 0.4rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    left: 50%;
+    letter-spacing: 0.1em;
+    padding: 0.6rem 1.2rem;
+    text-align: center;
+    top: 18%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.radar-banner span {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+.radar-screen .radar-banner-arrived {
+    font-size: 1.1rem;
+}
+
+.radar-screen .radar-scale,
+.radar-screen .radar-disclaimer {
+    background: rgb(0 0 0 / 70%);
+    border-radius: 0.25rem;
+    font-size: 0.75rem;
+    left: 0.5rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.radar-screen .radar-scale {
+    top: 0.5rem;
+}
+
+.radar-screen .radar-disclaimer {
+    bottom: 0.5rem;
+}
+
+.data-panel {
+    background: #05070a;
+    border-radius: 0.35rem;
+    grid-area: data;
+    padding: 0.75rem;
+}
+
+.data-panel-title {
+    color: #f3a45f;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin: 0 0 0.75rem;
+    text-transform: uppercase;
+}
+
+.data-panel dl {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+}
+
+.data-panel dt {
+    color: #a9b6c2;
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+.data-panel dd {
+    font-size: 1.9rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+}
+
+.data-panel small {
+    font-size: 0.9rem;
+    margin-left: 0.15rem;
+}
+
+.playback-controls,
+.radar-controls {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.playback-controls {
+    grid-area: playback;
+}
+
+.playback-controls label {
+    margin-left: auto;
+}
+
+.playback-controls select {
+    background: #161c23;
+    border: 1px solid #56616d;
+    border-radius: 0.35rem;
+    color: inherit;
+    font: inherit;
+    margin-left: 0.35rem;
+    padding: 0.4rem;
+}
+
+.radar-controls {
+    border-top: 1px solid #3a424c;
+    grid-area: controls;
+    padding-top: 0.75rem;
+}
+
+.sim-button {
+    background: #323a45;
+    border: 1px solid #56616d;
+    border-radius: 0.35rem;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0.5rem 0.9rem;
+}
+
+.sim-button:hover:not(:disabled) {
+    background: #414b58;
+}
+
+.sim-button:disabled {
+    cursor: default;
+    opacity: 0.4;
+}
+
+.sim-button:focus-visible,
+.plotter input:focus-visible,
+.plotter select:focus-visible {
+    outline: 2px solid #f3a45f;
+    outline-offset: 2px;
+}
+
+.tx-button {
+    min-width: 11rem;
+}
+
+.tx-button.is-transmitting,
+.tx-button.is-transmitting:hover:not(:disabled) {
+    background: #14663a;
+    border-color: #35b56f;
+}
+
+.range-control {
+    align-items: center;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.range-control output {
+    font-weight: 700;
+    min-width: 5rem;
+    text-align: center;
+}
+
+.slider-control {
+    display: grid;
+    flex: 1 1 9rem;
+    font-size: 0.85rem;
+}
+
+.slider-control span {
+    display: flex;
+    justify-content: space-between;
+}
+
+.slider-control input {
+    accent-color: #f3a45f;
+    width: 100%;
+}
+
+@media (max-width: 48rem) {
+    .plotter {
+        grid-template-areas:
+            "screen"
+            "data"
+            "playback"
+            "controls";
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .data-panel dl {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

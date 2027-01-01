@@ -38,6 +38,14 @@ For example, **Gain** is the second lesson in the Operation section:
 
 Use camelCase JSON property names. Store questions in a `knowledgeChecks` array, even when the lesson has only one question. Use `singleChoice` with `correctAnswerId` for one correct option, or `multipleChoice` with `correctAnswerIds` for multiple correct options. Multiple-choice answers are marked correct only when the selected options exactly match the configured correct IDs. Existing content block types include `text`, `image`, `knowledgePoint` and `warning`. Use descriptive image filenames such as `gain-too-low.svg` or `gain-control-comparison.svg` rather than generic names such as `image1.svg`.
 
+## Simulator
+
+The `simulator` page is a simplified training display, not a navigation aid. `Services\Simulator\RadarSimulationEngine.cs` decides what is visible and `wwwroot\js\radarRenderer.js` only draws it.
+
+A scenario is a JSON file in `wwwroot\data\scenarios\`. Positions are in nautical miles from the top-left of the north-up chart image (x east, y south), so `chart.widthNm` and `chart.heightNm` set the scale. `route` is the vessel's track, `targets` and `rain` are simulated returns, and `coast` lists coastline echoes as `[x, y, strength]`. Replacing or rescaling the chart means updating these positions too.
+
+The Beaker Bay chart is a photograph of an RYA training chart, scaled from the stated 2 x 0.5 NM size of the precautionary area (2 NM along its length). Confirm you have permission to publish it before deploying.
+
 ## Deploy to GitHub Pages
 
 1. In the GitHub repository, open **Settings > Pages** and set **Build and deployment > Source** to **GitHub Actions**. GitHub Pages must be available for the repository's visibility and plan.

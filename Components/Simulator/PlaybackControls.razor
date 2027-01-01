@@ -1,0 +1,42 @@
+<section class="playback-controls" aria-label="Scenario playback">
+    <button class="sim-button" type="button" disabled="@(!State.IsRunning)" @onclick="Pause">Pause</button>
+    <button class="sim-button" type="button" disabled="@(State.IsRunning || Arrived)" @onclick="Continue">
+        @(State.ElapsedSeconds == 0 ? "Start" : "Continue")
+    </button>
+    <button class="sim-button" type="button" @onclick="OnRestart">Restart</button>
+    <label>
+        Speed
+        <select value="@State.TimeScale" @onchange="SetSpeed">
+            <option value="5">5×</option>
+            <option value="10">10×</option>
+            <option value="20">20×</option>
+        </select>
+    </label>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public SimulatorState State { get; set; } = default!;
+    [Parameter] public bool Arrived { get; set; }
+    [Parameter] public EventCallback OnChanged { get; set; }
+    [Parameter] public EventCallback OnRestart { get; set; }
+
+    private Task Pause()
+    {
+        State.IsRunning = false;
+        return OnChanged.InvokeAsync();
+    }
+
+    private Task Continue()
+    {
+        State.IsRunning = true;
+        return OnChanged.InvokeAsync();
+    }
+
+    private void SetSpeed(ChangeEventArgs args)
+    {
+        if (int.TryParse(args.Value?.ToString(), out var speed))
+        {
+            State.TimeScale = speed;
+        }
+    }
+}

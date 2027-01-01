@@ -1,0 +1,53 @@
+<section class="radar-controls" aria-label="Radar controls">
+    <button class="sim-button tx-button @(State.IsTransmitting ? "is-transmitting" : "")" type="button" @onclick="ToggleTransmit">
+        @(State.IsTransmitting ? "TX · Transmitting" : "STBY · Standby")
+    </button>
+
+    <div class="range-control" role="group" aria-label="Range">
+        <button class="sim-button" type="button" aria-label="Decrease range" disabled="@(RangeIndex == 0)" @onclick="() => StepRange(-1)">−</button>
+        <output>@State.RangeNm NM</output>
+        <button class="sim-button" type="button" aria-label="Increase range" disabled="@(RangeIndex == SimulatorState.Ranges.Length - 1)" @onclick="() => StepRange(1)">+</button>
+    </div>
+
+    <label class="slider-control">
+        <span>Gain <output>@State.Gain</output></span>
+        <input type="range" min="0" max="100" value="@State.Gain" @oninput="args => SetAsync(args, value => State.Gain = value)" />
+    </label>
+    <label class="slider-control">
+        <span>Sea clutter <output>@State.SeaClutter</output></span>
+        <input type="range" min="0" max="100" value="@State.SeaClutter" @oninput="args => SetAsync(args, value => State.SeaClutter = value)" />
+    </label>
+    <label class="slider-control">
+        <span>Rain clutter <output>@State.RainClutter</output></span>
+        <input type="range" min="0" max="100" value="@State.RainClutter" @oninput="args => SetAsync(args, value => State.RainClutter = value)" />
+    </label>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public SimulatorState State { get; set; } = default!;
+    [Parameter] public EventCallback OnChanged { get; set; }
+
+    private int RangeIndex => Array.IndexOf(SimulatorState.Ranges, State.RangeNm);
+
+    private Task ToggleTransmit()
+    {
+        State.IsTransmitting = !State.IsTransmitting;
+        return OnChanged.InvokeAsync();
+    }
+
+    private Task StepRange(int step)
+    {
+        State.RangeNm = SimulatorState.Ranges[Math.Clamp(RangeIndex + step, 0, SimulatorState.Ranges.Length - 1)];
+        return OnChanged.InvokeAsync();
+    }
+
+    private Task SetAsync(ChangeEventArgs args, Action<int> apply)
+    {
+        if (int.TryParse(args.Value?.ToString(), out var value))
+        {
+            apply(Math.Clamp(value, 0, 100));
+        }
+
+        return OnChanged.InvokeAsync();
+    }
+}

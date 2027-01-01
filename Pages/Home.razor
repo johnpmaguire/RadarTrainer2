@@ -19,42 +19,8 @@ else if (!string.IsNullOrWhiteSpace(loadError))
 }
 else if (lesson is not null && course is not null)
 {
-    <div class="lesson-layout" @onkeydown="HandleMenuKeyDownAsync">
-        <div class="lesson-sidebar">
-            <button class="lessons-toggle" type="button" @ref="lessonsToggle"
-                    aria-expanded="@(isMenuOpen ? "true" : "false")" aria-controls="course-lessons"
-                    @onclick="ToggleMenu">
-                Lessons <span aria-hidden="true">@(isMenuOpen ? "−" : "+")</span>
-            </button>
-            @if (isMenuOpen)
-            {
-                <button class="lessons-backdrop" type="button" aria-label="Close lessons menu" tabindex="-1"
-                        @onclick="CloseMenuAsync"></button>
-            }
-            <nav id="course-lessons" class="course-lessons @(isMenuOpen ? "is-open" : "")" aria-label="Course lessons">
-                <p class="course-title">@course.Title</p>
-                @foreach (var section in course.Sections)
-                {
-                    <details class="course-section" name="course-sections" @key="section" open="@(section.Lessons.Any(entry => entry.Id == lesson.Id))">
-                        <summary class="course-lessons-label">@section.Title</summary>
-                        @if (section.Lessons.Count > 0)
-                        {
-                            <ol>
-                                @foreach (var entry in section.Lessons)
-                                {
-                                    <li><a href="@LessonUrl(entry)" @onclick="CloseMenu"
-                                           aria-current="@(entry.Id == lesson.Id ? "page" : null)">@course.LessonLabel(entry) @entry.Title</a></li>
-                                }
-                            </ol>
-                        }
-                        else
-                        {
-                            <p class="course-section-placeholder">Coming soon</p>
-                        }
-                    </details>
-                }
-            </nav>
-        </div>
+    <div class="lesson-layout">
+        <CourseSidebar Course="course" CurrentLessonId="@lesson.Id" />
     <article class="lesson-page">
         <header class="lesson-heading">
             <h1>@lesson.Title</h1>
@@ -214,8 +180,6 @@ else if (lesson is not null && course is not null)
     private bool isSubmitted;
     private bool answerWasCorrect;
     private bool isQuizComplete;
-    private bool isMenuOpen;
-    private ElementReference lessonsToggle;
     private int currentQuestionIndex;
     private int score;
     private string? loadError;
@@ -231,7 +195,6 @@ else if (lesson is not null && course is not null)
         isSubmitted = false;
         answerWasCorrect = false;
         isQuizComplete = false;
-        isMenuOpen = false;
         currentQuestionIndex = 0;
         score = 0;
 
@@ -287,24 +250,6 @@ else if (lesson is not null && course is not null)
     }
 
     private static string LessonUrl(CourseLesson entry) => $"lessons/{Uri.EscapeDataString(entry.Id)}";
-
-    private void ToggleMenu() => isMenuOpen = !isMenuOpen;
-
-    private void CloseMenu() => isMenuOpen = false;
-
-    private async Task CloseMenuAsync()
-    {
-        isMenuOpen = false;
-        await lessonsToggle.FocusAsync();
-    }
-
-    private async Task HandleMenuKeyDownAsync(KeyboardEventArgs args)
-    {
-        if (isMenuOpen && args.Key == "Escape")
-        {
-            await CloseMenuAsync();
-        }
-    }
 
     private string GetAssetUrl(string? assetPath)
     {

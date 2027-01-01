@@ -1,0 +1,75 @@
+@inject NavigationManager Navigation
+
+<div class="lesson-sidebar" @onkeydown="HandleKeyDownAsync">
+    <button class="lessons-toggle" type="button" @ref="lessonsToggle"
+            aria-expanded="@(isMenuOpen ? "true" : "false")" aria-controls="course-lessons"
+            @onclick="ToggleMenu">
+        Lessons <span aria-hidden="true">@(isMenuOpen ? "−" : "+")</span>
+    </button>
+    @if (isMenuOpen)
+    {
+        <button class="lessons-backdrop" type="button" aria-label="Close lessons menu" tabindex="-1"
+                @onclick="CloseMenuAsync"></button>
+    }
+    <nav id="course-lessons" class="course-lessons @(isMenuOpen ? "is-open" : "")" aria-label="Course lessons">
+        <p class="course-title">@Course.Title</p>
+        @foreach (var section in Course.Sections)
+        {
+            <details class="course-section" name="course-sections" @key="section"
+                     open="@(section.Lessons.Any(entry => entry.Id == CurrentLessonId) || IsCurrentPage(section))">
+                <summary class="course-lessons-label">@section.Title</summary>
+                @if (section.Lessons.Count > 0)
+                {
+                    <ol>
+                        @foreach (var entry in section.Lessons)
+                        {
+                            <li><a href="lessons/@Uri.EscapeDataString(entry.Id)" @onclick="CloseMenu"
+                                   aria-current="@(entry.Id == CurrentLessonId ? "page" : null)">@Course.LessonLabel(entry) @entry.Title</a></li>
+                        }
+                    </ol>
+                }
+                else if (!string.IsNullOrWhiteSpace(section.Url))
+                {
+                    <ol>
+                        <li><a href="@section.Url" @onclick="CloseMenu"
+                               aria-current="@(IsCurrentPage(section) ? "page" : null)">@(section.LinkTitle ?? section.Title)</a></li>
+                    </ol>
+                }
+                else
+                {
+                    <p class="course-section-placeholder">Coming soon</p>
+                }
+            </details>
+        }
+    </nav>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public CourseMap Course { get; set; } = default!;
+    [Parameter] public string? CurrentLessonId { get; set; }
+
+    private bool isMenuOpen;
+    private ElementReference lessonsToggle;
+
+    private bool IsCurrentPage(CourseSection section) =>
+        string.Equals(Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0].TrimEnd('/'),
+            section.Url, StringComparison.OrdinalIgnoreCase);
+
+    private void ToggleMenu() => isMenuOpen = !isMenuOpen;
+
+    private void CloseMenu() => isMenuOpen = false;
+
+    private async Task CloseMenuAsync()
+    {
+        isMenuOpen = false;
+        await lessonsToggle.FocusAsync();
+    }
+
+    private async Task HandleKeyDownAsync(KeyboardEventArgs args)
+    {
+        if (isMenuOpen && args.Key == "Escape")
+        {
+            await CloseMenuAsync();
+        }
+    }
+}

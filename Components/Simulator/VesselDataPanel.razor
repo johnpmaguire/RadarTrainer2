@@ -1,0 +1,27 @@
+<section class="data-panel" aria-label="Simulated vessel readings">
+    <p class="data-panel-title">Simulated</p>
+    <dl>
+        <div>
+            <dt>Speed</dt>
+            <dd>@((Picture.Arrived ? 0 : SpeedKnots).ToString("0.0"))<small>kn</small></dd>
+        </div>
+        <div>
+            <dt>Heading</dt>
+            <dd>@Picture.Heading.ToString("000")<small>°</small></dd>
+        </div>
+        <div>
+            <dt>Range</dt>
+            <dd>@Picture.RangeNm<small>NM</small></dd>
+        </div>
+        <div>
+            <dt>Scenario time</dt>
+            <dd>@TimeSpan.FromSeconds(ElapsedSeconds).ToString(@"mm\:ss")</dd>
+        </div>
+    </dl>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public RadarPicture Picture { get; set; } = default!;
+    [Parameter] public double SpeedKnots { get; set; }
+    [Parameter] public double ElapsedSeconds { get; set; }
+}
